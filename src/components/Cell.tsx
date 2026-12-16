@@ -1,30 +1,57 @@
 "use client";
-import { useInView } from "framer-motion";
-import { useRef } from "react";
+import { useRef, useState } from "react";
+import { Code } from "@/components/Code";
+import { Icon } from "@/components/Icon";
 
-/**
- * A notebook cell. The left gutter shows the execution count: `In [ ]` until the
- * cell scrolls into view, then `In [n]` and the run bar turns teal. That is the
- * only scroll-driven motion on the page.
- */
-export function Cell({ id, index, title, children }: { id: string; index: number; title: string; children: React.ReactNode }) {
-  const ref = useRef<HTMLElement>(null);
-  const ran = useInView(ref, { once: true, margin: "-35% 0px -35% 0px" });
+/** Shared across cells, so a re-run takes the next number, as in Jupyter. */
+let lastRun = 0;
+
+/** Tells the toolbar that a cell started (+1) or finished (-1). */
+const kernel = (detail: 1 | -1) => window.dispatchEvent(new CustomEvent("kernel", { detail }));
+
+/** A notebook cell: one line of code, then its output. Readable without JavaScript; running it only replays the output. */
+export function Cell({ n, code, name, children }: { n: number; code: string; name: string; children: React.ReactNode }) {
+  const output = useRef<HTMLDivElement>(null);
+  const [count, setCount] = useState(n);
+  const [busy, setBusy] = useState(false);
+  if (n > lastRun) lastRun = n;
+
+  const run = () => {
+    if (busy) return;
+    setBusy(true);
+    kernel(1);
+    setTimeout(() => {
+      setCount(++lastRun);
+      setBusy(false);
+      kernel(-1);
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      output.current?.animate([{ clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0 0)" }], {
+        duration: 650,
+        easing: "cubic-bezier(0.16, 1, 0.3, 1)",
+      });
+    }, 450);
+  };
 
   return (
-    <section id={id} ref={ref} className="relative scroll-mt-20 border-t border-rule py-14 md:grid md:grid-cols-[6rem_1fr] md:gap-x-8">
-      <div className="mb-3 font-mono text-[0.8125rem] text-muted md:mb-0 md:pt-2 md:text-right">
-        <span className={ran ? "text-teal" : ""}>In [{ran ? index : " "}]:</span>
+    <>
+      <div className="relative mb-3 flex min-h-11 items-center rounded-lg border border-rule bg-raised font-mono text-[0.875rem]">
+        <span aria-hidden="true" className="pl-3.5 text-accent tabular-nums lg:absolute lg:right-full lg:pr-4 lg:pl-0">
+          [{busy ? "*" : count}]
+        </span>
+        <Code className="min-w-0 flex-1 px-3.5 break-words">{code}</Code>
+        <button
+          type="button"
+          onClick={run}
+          aria-label={`Run the ${name} cell again`}
+          title="Run cell"
+          className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center text-muted transition-colors hover:text-accent"
+        >
+          <Icon name="run" />
+        </button>
       </div>
-      <div className={`border-l-2 pl-5 transition-colors duration-700 md:pl-7 ${ran ? "border-teal" : "border-rule"}`}>
-        <h2 className="mb-6 text-[1.75rem] leading-tight font-bold tracking-[-0.02em] sm:text-[2rem]">{title}</h2>
+      <div ref={output} className={`transition-opacity duration-200 ${busy ? "opacity-40" : ""}`}>
         {children}
       </div>
-    </section>
+    </>
   );
-}
-
-/** Out[] block: the rendered output of a cell. Flat, no shadow. */
-export function Output({ className = "", children }: { className?: string; children: React.ReactNode }) {
-  return <div className={`rounded-md border border-rule bg-surface p-5 ${className}`}>{children}</div>;
 }

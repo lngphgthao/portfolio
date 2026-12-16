@@ -1,22 +1,34 @@
-import { Cell } from "@/components/Cell";
-import { ui, type Locale } from "@/lib/i18n";
-import { journey } from "@/content/profile";
+import { Section } from "@/components/Section";
+import { journey, now } from "@/content/profile";
 
-export function Journey({ locale }: { locale: Locale }) {
+/** Separate panels on one thread; the top one is today. */
+export function Journey() {
   return (
-    <Cell id="journey" index={4} title={ui.sections.journey[locale]}>
-      <ol className="space-y-8">
+    <Section id="journey" n={4} code="thao.journey[::-1]" title="Journey">
+      <ol>
+        <li className="panel px-5 py-4">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-6">
+            <h3 className="font-semibold">{now.doing}</h3>
+            <p className="font-mono text-[0.8125rem] text-accent">now</p>
+          </div>
+          <p className="mt-0.5 text-muted">
+            Reading <cite>{now.reading.title}</cite> by {now.reading.author}.
+          </p>
+        </li>
         {journey.map((j) => (
-          <li key={j.title.en} className="grid gap-x-8 gap-y-1 sm:grid-cols-[7rem_1fr]">
-            <span className="font-mono text-[0.8125rem] text-muted sm:pt-1">{j.time}</span>
-            <div>
-              <h3 className="text-lg font-bold">{j.title[locale]}</h3>
-              <p className="text-[0.95rem] font-medium text-teal">{j.place[locale]}</p>
-              <p className="mt-1 text-muted">{j.detail[locale]}</p>
+          <li key={j.title} className="relative pt-4">
+            <span aria-hidden="true" className="absolute top-0 left-6 h-4 w-px bg-muted/60" />
+            <div className="panel px-5 py-4">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-6">
+                <h3 className="font-semibold">{j.title}</h3>
+                <p className="font-mono text-[0.8125rem] text-muted">{j.time}</p>
+              </div>
+              <p>{j.place}</p>
+              <p className="mt-0.5 text-muted">{j.detail}</p>
             </div>
           </li>
         ))}
       </ol>
-    </Cell>
+    </Section>
   );
 }

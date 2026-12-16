@@ -1,141 +1,174 @@
-// ✏️ Toàn bộ nội dung của site nằm ở file này — sửa ở đây, không cần đụng vào component.
-import type { T } from "@/lib/i18n";
 
 export const profile = {
-  name: "lngphthao", // TODO: thay bằng họ tên đầy đủ
+  name: "Le Ngoc Phuong Thao",
   handle: "lngphthao",
   github: "lngphgthao",
-  email: "hello@example.com", // TODO: thay email thật
-  linkedin: "https://www.linkedin.com/in/your-handle", // TODO
-  cv: "/cv.pdf", // bỏ file cv.pdf vào thư mục public/
-  role: { vi: "Kỹ sư AI/ML", en: "AI/ML Engineer" } as T,
-  tagline: {
-    vi: "Sinh viên năm 4 Khoa học Máy tính tại UIT. Mình thích biến dữ liệu lộn xộn thành mô hình chạy được, và biến mô hình thành sản phẩm người ta thật sự dùng.",
-    en: "Final-year Computer Science student at UIT. I like turning messy data into models that work — and models into products people actually use.",
-  } as T,
-  traits: [
-    { vi: "hòa đồng", en: "sociable" },
-    { vi: "logic", en: "logical" },
-    { vi: "mạnh mẽ", en: "resilient" },
-  ] as T[],
+  email: "phuongthao27102005@gmail.com",
+  linkedin: "https://www.linkedin.com/in/lngphthao",
+  cv: "/cv.pdf",
+  location: "Ho Chi Minh City",
+  // Add a square photo to public/ and set its path here, for example "/photo.jpg".
+  photo: "",
   about: [
-    {
-      vi: "Mình là sinh viên năm 4 ngành Khoa học Máy tính tại Trường ĐH Công nghệ Thông tin (UIT – ĐHQG TP.HCM), theo hướng AI/ML Engineering.",
-      en: "I'm a final-year Computer Science student at the University of Information Technology (UIT – VNU-HCM), focused on AI/ML engineering.",
-    },
-    {
-      vi: "Mình quan tâm đến việc đưa mô hình từ notebook ra production: dữ liệu, huấn luyện, đánh giá và triển khai.",
-      en: "I care about taking models from notebook to production: data, training, evaluation and deployment.",
-    },
-    {
-      vi: "Ngoài giờ code, mình đọc sách và nghe nhạc — hai thứ giúp mình giữ đầu óc tỉnh táo và tò mò.",
-      en: "Outside of code I read books and listen to music — the two things that keep me curious and clear-headed.",
-    },
-  ] as T[],
+    "I'm a final-year Computer Science student at the University of Information Technology (UIT, VNU-HCM), looking for an AI/ML internship.",
+    "I care about taking models past the notebook: data, training, evaluation and deployment.",
+  ],
   stack: {
     core: ["Python", "PyTorch", "scikit-learn", "Pandas", "SQL", "Git"],
     familiar: ["TypeScript", "React", "Next.js", "FastAPI", "Docker", "Hugging Face"],
   },
 };
 
-export const highlights: { title: T; detail: T; tag: string }[] = [
-  {
-    tag: "🏆",
-    title: { vi: "Best Capstone Project", en: "Best Capstone Project" },
-    detail: { vi: "Tet Planner — NAB WeCamp Batch 9", en: "Tet Planner — NAB WeCamp Batch 9" },
-  },
-  {
-    tag: "</>",
-    title: { vi: "Sudo Code 2026", en: "Sudo Code 2026" },
-    detail: { vi: "Tham gia cuộc thi lập trình Sudo Code 2026", en: "Competed in Sudo Code 2026" },
-  },
-  {
-    tag: "🎓",
-    title: { vi: "Học bổng UIT Global", en: "UIT Global Scholarship" },
-    detail: { vi: "Dành cho sinh viên có IELTS cao", en: "Awarded for high IELTS score" },
-  },
-  {
-    tag: "7.5",
-    title: { vi: "IELTS 7.5", en: "IELTS 7.5" },
-    detail: { vi: "Làm việc tốt trong môi trường tiếng Anh", en: "Comfortable in English-speaking teams" },
-  },
+export const highlights: { title: string; detail: string }[] = [
+  { title: "Best Capstone Project", detail: "Tet Planner, NAB WeCamp Batch 9" },
+  { title: "UIT Global Scholarship", detail: "Awarded for high IELTS score" },
+  { title: "IELTS 7.5", detail: "Comfortable in English-speaking teams" },
+  { title: "Sudo Code 2026", detail: "Competed in a team of three" },
 ];
 
 export type Project = {
   slug: string;
   name: string;
   year: string;
-  summary: T;
+  summary: string;
+  credit: string;
   tags: string[];
-  badge?: T;
+  badge?: string;
+  image?: { src: string; alt: string };
   link?: string;
   repo?: string;
 };
 
+/**
+ * Lead project. Figures come from the repository's docs/reports/eval-report.md
+ * (27 Nov 2026) and rag-report.md (28 Nov 2026). The example is transcript
+ * DS-C001 from its synthetic dataset, translated; the customer is not real.
+ */
+export const agentProject = {
+  slug: "vectoriis",
+  name: "Vectoriis",
+  context: "Sudo Code 2026, working competition demo",
+  summary: "A Vietnamese telesales agent that remembers each customer, so nobody has to explain themselves twice.",
+  contribution: "I worked on the synthetic dataset, the agent graph, and the app and its deployment, in a team of three with a mentor.",
+  tags: ["Python", "LangGraph", "MCP", "FastAPI", "Qdrant", "PostgreSQL", "Next.js", "Docker"],
+  repo: "https://github.com/lngphgthao/sc2026-telesale-agent",
+  example: {
+    customer: "Ngọc",
+    first: {
+      when: "Web chat",
+      text: "Ngọc asks about air purifiers and answers three questions before checking with her husband.",
+      facts: [
+        { label: "Room", value: "30 m²" },
+        { label: "Budget", value: "8 million VND" },
+        { label: "Young children", value: "None" },
+        { label: "Suggested", value: "Samsung AX40" },
+      ],
+    },
+    second: { when: "Phone, three days later", line: "Hello, I'm calling back about the Samsung AX40." },
+    without: [
+      { who: "agent", text: "Hello. Roughly how big is your room?" },
+      { who: "agent", text: "What budget do you have in mind?" },
+      { who: "agent", text: "Do you have young children at home?" },
+    ],
+    with: [
+      { who: "agent", text: "Hello Ngọc. Have you talked it over with your husband?" },
+      { who: "customer", text: "Yes, he agreed. I'll take that one." },
+      { who: "agent", text: "It's 6,490,000 VND today. Where should we deliver it?" },
+    ],
+    note: "Adapted and translated from the project's synthetic dataset. An illustration, not a recorded run.",
+  },
+  results: {
+    rows: [
+      { measure: "Tasks completed", without: "26 of 32", with: "32 of 32" },
+      { measure: "Context carried over", without: "0 of 104", with: "97 of 104" },
+      { measure: "Redundant questions", without: "17 of 26", with: "2 of 11" },
+    ],
+    note: "Synthetic test scenarios, one run per version, scored automatically.",
+  },
+  graph: [
+    { node: "input_guardrail", does: "Sorts the message", exit: { node: "handoff_to_human", when: "Medical question, or the customer wants a person" } },
+    { node: "resolve_identity", does: "Finds the customer's record", exit: { node: "request_identity", when: "Name or phone number is missing" } },
+    { node: "build_call_brief", does: "Recalls what the customer already said", memory: true },
+    { node: "prefetch", does: "Looks up price and stock" },
+    { node: "plan_step", does: "Writes a reply or picks a tool", exit: { node: "tools", when: "More data is needed, then back to planning" } },
+    { node: "output_guardrail", does: "Checks the reply against evidence", exit: { node: "retry_node", when: "The reply needs fixing; a safe fallback follows if that fails" } },
+    { node: "finalize_reply", does: "Sends the reply" },
+    { node: "persist_turn", does: "Saves the turn for next time", memory: true },
+  ] as { node: string; does: string; memory?: boolean; exit?: { node: string; when: string } }[],
+  details: [
+    {
+      title: "Answers from policy",
+      text: "The agent searches company policy by meaning and by keyword. A correct source appeared in the top five results for 54 of 59 labelled questions (Recall@5 of 91.5%).",
+    },
+    {
+      title: "Synthetic data",
+      text: "The team generated 301 transcripts from 202 simulated customers. Of those customers, 72 come back for more than one session.",
+    },
+    {
+      title: "What still falls short",
+      text: "Policy search wrongly declined 9 of 47 questions it could have answered. The automatic scores were not reviewed by hand, and the agent has not been tested with real customers.",
+    },
+  ],
+};
+
 export const projects: Project[] = [
+  {
+    slug: "legal-slm",
+    name: "Fine-tuning for Vietnamese law",
+    year: "2026",
+    credit: "Team course project",
+    summary: "We compared three ways to fine-tune a 4B-parameter legal model on limited hardware. An AI judge scored 144 test answers out of 5: too close to name a winner.",
+    tags: ["PyTorch", "Hugging Face", "Unsloth", "Quantization"],
+    repo: "https://github.com/TuTTC/LoRA-vs-PiSSA-LegalSLM",
+  },
   {
     slug: "tet-planner",
     name: "Tet Planner",
     year: "2025",
-    badge: { vi: "Best Capstone · NAB WeCamp 9", en: "Best Capstone · NAB WeCamp 9" },
-    summary: {
-      vi: "Ứng dụng giúp lên kế hoạch Tết: chi tiêu, việc cần làm và lịch thăm hỏi. Đạt giải Best Capstone Project tại NAB WeCamp Batch 9.",
-      en: "An app to plan Lunar New Year — budget, to-dos and visit schedules. Won Best Capstone Project at NAB WeCamp Batch 9.",
-    },
-    tags: ["Capstone", "Team", "Product"],
-  },
-  {
-    slug: "sudo-code-2026",
-    name: "Sudo Code 2026",
-    year: "2026",
-    summary: {
-      vi: "AI telesales tiếng Việt: nhớ khách hàng xuyên phiên và kênh, hybrid RAG để trả lời đúng sản phẩm/chính sách, MCP tools và nhận dạng giọng nói streaming.",
-      en: "Vietnamese telesales AI with persistent customer memory across sessions and channels, hybrid RAG for grounded answers, MCP tools and streaming speech recognition.",
-    },
-    tags: ["LLM", "RAG", "MCP", "Speech"],
-    repo: "https://github.com/lngphgthao/sc2026-telesale-agent",
+    credit: "Team capstone project",
+    badge: "Best Capstone, NAB WeCamp 9",
+    summary: "An app for planning Lunar New Year: budget, to-dos and visit schedules in one place.",
+    tags: ["React", "TypeScript", "Zustand"],
+    image: { src: "/projects/tet-planner.webp", alt: "Tet Planner home page with the headline Plan your Tet with absolute ease" },
+    link: "https://tetplanner-fe-t554.vercel.app",
+    repo: "https://github.com/nab-wecamp-tetplanner/tetplanner-fe",
   },
 ];
 
-export type JourneyItem = { time: string; title: T; place: T; detail: T; kind: "edu" | "work" | "award" };
+/** Mean score out of 5 from a Llama-3.3-70B judge, as reported in the repository README. */
+export const legalScores = [
+  { method: "LoRA", score: 3.06 },
+  { method: "LoRA+", score: 2.98 },
+  { method: "PiSSA", score: 3.05 },
+];
+
+export type JourneyItem = { time: string; title: string; place: string; detail: string; kind: "edu" | "work" | "award" };
 
 export const journey: JourneyItem[] = [
   {
     time: "2026",
     kind: "award",
-    title: { vi: "Sudo Code 2026", en: "Sudo Code 2026" },
-    place: { vi: "Cuộc thi", en: "Competition" },
-    detail: { vi: "Thi đấu cùng đội.", en: "Competed with my team." },
+    title: "Sudo Code 2026",
+    place: "Competition",
+    detail: "Competed with my team.",
   },
   {
     time: "2025",
     kind: "work",
-    title: { vi: "NAB WeCamp — Batch 9", en: "NAB WeCamp — Batch 9" },
-    place: { vi: "NAB Việt Nam", en: "NAB Vietnam" },
-    detail: {
-      vi: "Chương trình đào tạo; dự án Tet Planner đạt Best Capstone Project.",
-      en: "Training program; our Tet Planner project won Best Capstone Project.",
-    },
+    title: "NAB WeCamp Batch 9",
+    place: "NAB Vietnam",
+    detail: "Training program; our Tet Planner project won Best Capstone Project.",
   },
   {
-    time: "2023 – nay",
+    time: "2023 – present",
     kind: "edu",
-    title: { vi: "Cử nhân Khoa học Máy tính", en: "B.Sc. Computer Science" },
-    place: { vi: "UIT – ĐHQG TP.HCM", en: "UIT – VNU-HCM" },
-    detail: { vi: "Học bổng UIT Global (IELTS 7.5).", en: "UIT Global Scholarship (IELTS 7.5)." },
+    title: "B.Sc. Computer Science",
+    place: "UIT – VNU-HCM",
+    detail: "UIT Global Scholarship (IELTS 7.5).",
   },
 ];
 
 export const now = {
-  updated: "12/2026",
-  doing: { vi: "Hoàn thiện portfolio và tìm vị trí thực tập AI/ML.", en: "Polishing this portfolio and looking for AI/ML internships." } as T,
-  reading: [
-    { title: "Designing Machine Learning Systems", author: "Chip Huyen", color: "#0c6b61" },
-    { title: "Atomic Habits", author: "James Clear", color: "#a86a00" },
-    { title: "Sapiens", author: "Yuval Noah Harari", color: "#334155" },
-  ],
-  listening: [
-    { title: "Lofi study mix", artist: "Various", color: "#1d8a7d" },
-    { title: "Your favorite album", artist: "Artist", color: "#a86a00" },
-  ],
+  doing: "Looking for an AI/ML internship",
+  reading: { title: "Designing Machine Learning Systems", author: "Chip Huyen" },
 };

@@ -1,29 +1,33 @@
 "use client";
 import { Command } from "cmdk";
-import { useRouter } from "next/navigation";
 import { useTheme } from "next-themes";
-import { useEffect, useState } from "react";
-import { ui, type Locale } from "@/lib/i18n";
+import { useEffect, useRef, useState } from "react";
+import { Icon } from "@/components/Icon";
+import { navItems, ui } from "@/lib/ui";
 import { profile } from "@/content/profile";
 
-const sections = ["about", "projects", "journey", "github", "now", "contact"] as const;
-
-export function CommandPalette({ locale }: { locale: Locale }) {
+export function CommandPalette() {
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState(false);
-  const router = useRouter();
   const { resolvedTheme, setTheme } = useTheme();
   const p = ui.palette;
+  const opener = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
+    const remember = () => {
+      if (!document.querySelector("[cmdk-dialog]")) opener.current = document.activeElement as HTMLElement | null;
+    };
     const onKey = (e: KeyboardEvent) => {
       if (e.key.toLowerCase() === "k" && (e.metaKey || e.ctrlKey)) {
         e.preventDefault();
+        remember();
         setOpen((o) => !o);
       }
-      if (e.key === "Escape") setOpen(false);
     };
-    const onOpen = () => setOpen(true);
+    const onOpen = () => {
+      remember();
+      setOpen(true);
+    };
     window.addEventListener("keydown", onKey);
     window.addEventListener("open-palette", onOpen);
     return () => {
@@ -32,72 +36,78 @@ export function CommandPalette({ locale }: { locale: Locale }) {
     };
   }, []);
 
+  // The dialog has no trigger of its own, so hand focus back to whatever opened it.
+  useEffect(() => {
+    if (!open) return;
+    return () => {
+      const el = opener.current;
+      setTimeout(() => el?.focus({ preventScroll: true }), 0);
+    };
+  }, [open]);
+
   const run = (fn: () => void) => {
-    fn();
     setOpen(false);
+    fn();
+  };
+  const goTo = (id: string) =>
+    run(() => {
+      opener.current = document.querySelector<HTMLElement>(`#${id} h2`);
+      setTimeout(() => document.getElementById(id)?.scrollIntoView(), 60);
+    });
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(profile.email);
+      setCopied(true);
+      setTimeout(() => {
+        setCopied(false);
+        setOpen(false);
+      }, 700);
+    } catch {
+      run(() => window.location.assign(`mailto:${profile.email}`));
+    }
   };
 
-  if (!open) return null;
-
-  const item =
-    "flex cursor-pointer items-center gap-3 rounded-lg px-3 py-2 text-sm data-[selected=true]:bg-teal-wash data-[selected=true]:text-teal";
-  const group = "px-1 pb-2 [&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:py-1 [&_[cmdk-group-heading]]:font-mono [&_[cmdk-group-heading]]:text-xs [&_[cmdk-group-heading]]:text-muted";
+  const item = "flex min-h-11 cursor-pointer items-center gap-3 rounded-md px-3 data-[selected=true]:bg-raised";
+  const group = "p-2 [&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:text-sm [&_[cmdk-group-heading]]:text-muted";
+  const icon = "h-5 w-5 text-muted";
 
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center bg-black/40 px-4 pt-[15vh] backdrop-blur-sm" onClick={() => setOpen(false)}>
-      <Command
-        label="Command palette"
-        className="w-full max-w-lg overflow-hidden rounded-2xl border border-rule bg-surface shadow-2xl"
-        onClick={(e) => e.stopPropagation()}
-      >
-        <div className="flex items-center gap-2 border-b border-rule px-4">
-          <span className="font-mono text-teal">&gt;</span>
-          <Command.Input autoFocus placeholder={p.placeholder[locale]} className="w-full bg-transparent py-3.5 text-sm outline-none" />
-        </div>
-        <Command.List className="max-h-80 overflow-y-auto pt-2">
-          <Command.Empty className="px-4 py-6 text-center text-sm text-muted">{p.empty[locale]}</Command.Empty>
-          <Command.Group heading={p.navigate[locale]} className={group}>
-            {sections.map((s, i) => (
-              <Command.Item
-                key={s}
-                value={`${s} ${ui.nav[s][locale]}`}
-                className={item}
-                onSelect={() => run(() => document.getElementById(s)?.scrollIntoView({ behavior: "smooth" }))}
-              >
-                <span className="font-mono text-xs text-muted">[{i + 1}]</span>
-                {ui.nav[s][locale]}
-              </Command.Item>
-            ))}
-          </Command.Group>
-          <Command.Group heading={p.actions[locale]} className={group}>
-            <Command.Item className={item} onSelect={() => run(() => setTheme(resolvedTheme === "dark" ? "light" : "dark"))}>
-              ◐ {p.theme[locale]}
+    <Command.Dialog
+      open={open}
+      onOpenChange={setOpen}
+      label={p.label}
+      overlayClassName="fixed inset-0 z-40 bg-black/55"
+      contentClassName="panel fixed top-[12vh] left-1/2 z-50 w-[calc(100%-2rem)] max-w-lg -translate-x-1/2 overflow-hidden shadow-[0_24px_60px_-12px_rgb(0_0_0/0.5)]"
+    >
+      <div className="flex items-center gap-3 border-b border-rule px-5 text-muted">
+        <Icon name="search" />
+        <Command.Input placeholder={p.placeholder} className="w-full bg-transparent py-3.5 text-ink outline-none placeholder:text-muted" />
+      </div>
+      <Command.List className="max-h-[60vh] overflow-y-auto">
+        <Command.Empty className="px-5 py-6 text-muted">{p.empty}</Command.Empty>
+        <Command.Group heading={p.navigate} className={group}>
+          {navItems.map((n) => (
+            <Command.Item key={n.id} value={n.label} className={item} onSelect={() => goTo(n.id)}>
+              <Icon name={n.icon} className={icon} />
+              {n.label}
             </Command.Item>
-            <Command.Item className={item} onSelect={() => run(() => router.push(`/${locale === "vi" ? "en" : "vi"}`))}>
-              🌐 {p.lang[locale]}
-            </Command.Item>
-            <Command.Item
-              className={item}
-              onSelect={() => {
-                navigator.clipboard.writeText(profile.email);
-                setCopied(true);
-                setTimeout(() => {
-                  setCopied(false);
-                  setOpen(false);
-                }, 700);
-              }}
-            >
-              ✉ {copied ? p.copied[locale] : p.copy[locale]}
-            </Command.Item>
-            <Command.Item className={item} onSelect={() => run(() => window.open(profile.cv, "_blank"))}>
-              ↓ {ui.hero.cv[locale]}
-            </Command.Item>
-            <Command.Item className={item} onSelect={() => run(() => window.open(`https://github.com/${profile.github}`, "_blank"))}>
-              ↗ GitHub
-            </Command.Item>
-          </Command.Group>
-        </Command.List>
-      </Command>
-    </div>
+          ))}
+        </Command.Group>
+        <Command.Group heading={p.actions} className={group}>
+          <Command.Item className={item} onSelect={() => run(() => window.open(profile.cv, "_blank"))}>
+            <Icon name="download" className={icon} />
+            {ui.intro.cv}
+          </Command.Item>
+          <Command.Item value={p.copy} className={item} onSelect={copy}>
+            <Icon name="copy" className={icon} />
+            <span aria-live="polite">{copied ? p.copied : p.copy}</span>
+          </Command.Item>
+          <Command.Item className={item} onSelect={() => run(() => setTheme(resolvedTheme === "dark" ? "light" : "dark"))}>
+            <Icon name="sun" className={icon} />
+            {p.theme}
+          </Command.Item>
+        </Command.Group>
+      </Command.List>
+    </Command.Dialog>
   );
 }

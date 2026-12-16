@@ -3,117 +3,210 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /*
-  Neural Notebook — tokens
-  paper   cool mint-grey page, like a Jupyter canvas, not cream
-  ink     deep green-black text
-  teal    the "kernel" colour: run state, links, execution counts
-  ochre   highlighter, used only for awards / emphasis in outputs
-  rule    hairlines and cell borders
+  Blue-black page, quiet panels, one kumquat accent.
+  accent   links, primary action, current state
+  code-*   syntax colours, inside code only
+  heat     contribution calendar, idle light and kumquat leaves
 */
 :root {
-  --paper: #eef2ef;
-  --surface: #f8faf8;
-  --ink: #142320;
-  --muted: #586a65;
-  --rule: #cdd8d3;
-  --teal: #0c6b61;
-  --teal-wash: #d6ebe6;
-  --ochre: #a86a00;
-  --ochre-wash: #f6e7c4;
-  --heat-0: #dde5e1;
-  --heat-1: #a8d6cd;
-  --heat-2: #5fb3a5;
-  --heat-3: #1d8a7d;
-  --heat-4: #0c5a51;
+  --page: #f4f6f8;
+  --panel: #ffffff;
+  --raised: #e9edf1;
+  --rule: #d3dae1;
+  --edge: #7d8792;
+  --ink: #151a21;
+  --muted: #535e6b;
+  --accent: #a84300;
+  --accent-ink: #ffffff;
+  --code-call: #0b5cad;
+  --code-name: #6b3fa0;
+  --code-value: #1f6b3a;
+  --heat-0: #e3e8ed;
+  --heat-1: #b5dcc0;
+  --heat-2: #7cbd8f;
+  --heat-3: #3f8f59;
+  --heat-4: #1d5f35;
+  color-scheme: light;
 }
 
 .dark {
-  --paper: #0e1816;
-  --surface: #13201d;
-  --ink: #dbe6e1;
-  --muted: #8ea19b;
-  --rule: #243530;
-  --teal: #45cdbc;
-  --teal-wash: #123a34;
-  --ochre: #e6b04a;
-  --ochre-wash: #3a2c10;
-  --heat-0: #1a2724;
-  --heat-1: #144c45;
-  --heat-2: #1b7a6e;
-  --heat-3: #33b3a2;
-  --heat-4: #7fe3d4;
+  --page: #0a0d12;
+  --panel: #11161d;
+  --raised: #19202a;
+  --rule: #263040;
+  --edge: #66748a;
+  --ink: #e6ebf2;
+  --muted: #98a5b8;
+  --accent: #ffa742;
+  --accent-ink: #1d1206;
+  --code-call: #7cc4ff;
+  --code-name: #c9a8ff;
+  --code-value: #8fdca5;
+  --heat-0: #1a222d;
+  --heat-1: #1d4a34;
+  --heat-2: #2c7a50;
+  --heat-3: #48b075;
+  --heat-4: #95ecb4;
+  color-scheme: dark;
 }
 
 @theme inline {
-  --color-paper: var(--paper);
-  --color-surface: var(--surface);
+  --color-page: var(--page);
+  --color-panel: var(--panel);
+  --color-raised: var(--raised);
+  --color-rule: var(--rule);
   --color-ink: var(--ink);
   --color-muted: var(--muted);
-  --color-rule: var(--rule);
-  --color-teal: var(--teal);
-  --color-teal-wash: var(--teal-wash);
-  --color-ochre: var(--ochre);
-  --color-ochre-wash: var(--ochre-wash);
-  --font-sans: var(--font-bvp), system-ui, sans-serif;
-  --font-mono: var(--font-mono-face), ui-monospace, monospace;
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --font-sans: var(--font-hanken), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
 }
 
 html {
-  scroll-behavior: smooth;
+  scrollbar-color: var(--rule) transparent;
+  --glide: cubic-bezier(0.16, 1, 0.3, 1);
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 body {
-  background: var(--paper);
+  background: var(--page);
   color: var(--ink);
+  caret-color: var(--accent);
   font-size: 1.0625rem;
-  line-height: 1.65;
+  line-height: 1.6;
 }
 
 ::selection {
-  background: var(--teal);
-  color: var(--paper);
+  background: var(--accent);
+  color: var(--accent-ink);
 }
 
 :focus-visible {
-  outline: 2px solid var(--teal);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
   border-radius: 4px;
 }
 
-@media (pointer: fine) {
-  body.custom-cursor,
-  body.custom-cursor a,
-  body.custom-cursor button {
-    cursor: none;
+@layer components {
+  .panel {
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    background: var(--panel);
+  }
+  .text-link {
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 5px;
+    transition: color 200ms;
+  }
+  .text-link:hover {
+    color: var(--accent);
+  }
+  .button {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    background: var(--raised);
+    padding: 0 1rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+      border-color 200ms,
+      transform 200ms var(--glide);
+  }
+  .button:hover {
+    border-color: var(--muted);
+  }
+  .button:active {
+    transform: translateY(1px);
+  }
+  .button-primary {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+  .button-primary:hover {
+    border-color: var(--ink);
+  }
+  .field {
+    width: 100%;
+    border: 1px solid var(--edge);
+    border-radius: 8px;
+    background: var(--page);
+    padding: 0.625rem 0.75rem;
+    transition: border-color 200ms;
+  }
+  .field:hover {
+    border-color: var(--ink);
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
-  }
+/* Native <details> that eases open where supported and simply opens elsewhere. */
+.disclosure {
+  interpolate-size: allow-keywords;
+}
+.disclosure > summary {
+  list-style: none;
+}
+.disclosure > summary::-webkit-details-marker {
+  display: none;
 }
 
-@keyframes spin-slow {
+.wheel,
+.load {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.load {
+  transform-origin: bottom;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .disclosure::details-content {
+    block-size: 0;
+    overflow: clip;
+    transition:
+      block-size 420ms var(--glide),
+      content-visibility 420ms allow-discrete;
+  }
+  .disclosure[open]::details-content {
+    block-size: auto;
+  }
+  .ride[data-ride="wait"] {
+    transform: translateX(calc(-50vw - 100%));
+  }
+  .ride[data-ride="go"] {
+    animation: ride 2.6s var(--glide);
+  }
+  .ride[data-ride="go"] .wheel {
+    animation: wheel 2.6s var(--glide);
+  }
+  .ride[data-ride="go"] .load {
+    animation: load 0.32s ease-in-out 6 alternate;
+  }
+}
+@keyframes ride {
+  from {
+    transform: translateX(calc(-50vw - 100%));
+  }
+}
+@keyframes wheel {
+  from {
+    transform: rotate(-1080deg);
+  }
+}
+@keyframes load {
   to {
-    transform: rotate(360deg);
+    transform: rotate(2.5deg);
   }
-}
-.animate-spin-slow {
-  animation: spin-slow 4s linear infinite;
-}
-
-@keyframes blink {
-  50% {
-    opacity: 0;
-  }
-}
-.caret {
-  animation: blink 1s steps(1) infinite;
 }

@@ -1,31 +1,38 @@
-import { Cell, Output } from "@/components/Cell";
-import { ui, type Locale } from "@/lib/i18n";
+import { Section } from "@/components/Section";
 import { highlights } from "@/content/profile";
 
-/** Rendered like a pandas DataFrame — the output an ML notebook actually shows. */
-export function Highlights({ locale }: { locale: Locale }) {
+/** Shown the way a notebook prints a DataFrame: lower-case columns and a row index from 0. */
+export function Highlights() {
   return (
-    <Cell id="highlights" index={2} title={ui.sections.highlights[locale]}>
-      <Output className="overflow-x-auto !p-0">
-        <table className="w-full text-left text-[0.95rem]">
+    <Section id="highlights" n={3} code="pd.DataFrame(thao.highlights)" title="Highlights">
+      <div className="panel overflow-hidden">
+        <table className="w-full text-left">
           <thead className="border-b border-rule font-mono text-[0.8125rem] text-muted">
             <tr>
-              <th className="w-10 px-4 py-2.5 font-normal" />
-              <th className="px-4 py-2.5 font-medium">{locale === "vi" ? "thành tích" : "achievement"}</th>
-              <th className="px-4 py-2.5 font-medium">{locale === "vi" ? "chi tiết" : "detail"}</th>
+              <th scope="col" className="w-10 py-2.5 pl-5 font-normal">
+                <span className="sr-only">row</span>
+              </th>
+              <th scope="col" className="px-3 py-2.5 font-normal">
+                achievement
+              </th>
+              <th scope="col" className="py-2.5 pr-5 pl-3 font-normal">
+                detail
+              </th>
             </tr>
           </thead>
           <tbody>
             {highlights.map((h, i) => (
-              <tr key={h.title.en} className="border-b border-rule last:border-0 even:bg-paper/60">
-                <td className="px-4 py-3 font-mono text-[0.8125rem] text-muted">{i}</td>
-                <td className="px-4 py-3 font-semibold">{h.title[locale]}</td>
-                <td className="px-4 py-3 text-muted">{h.detail[locale]}</td>
+              <tr key={h.title} className="border-b border-rule align-baseline last:border-0">
+                <td className="py-3 pl-5 font-mono text-[0.8125rem] text-muted">{i}</td>
+                <th scope="row" className="px-3 py-3 font-semibold">
+                  {h.title}
+                </th>
+                <td className="py-3 pr-5 pl-3 text-muted">{h.detail}</td>
               </tr>
             ))}
           </tbody>
         </table>
-      </Output>
-    </Cell>
+      </div>
+    </Section>
   );
 }

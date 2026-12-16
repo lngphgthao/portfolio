@@ -1,39 +1,63 @@
-import { Cell } from "@/components/Cell";
-import { ui, type Locale } from "@/lib/i18n";
-import { projects } from "@/content/profile";
+import Image from "next/image";
+import { OutLink } from "@/components/OutLink";
+import { Section, Tags } from "@/components/Section";
+import { AgentProject } from "@/components/sections/AgentProject";
+import { legalScores, projects } from "@/content/profile";
 
-export function Projects({ locale }: { locale: Locale }) {
+export function Projects() {
   return (
-    <Cell id="projects" index={3} title={ui.sections.projects[locale]}>
-      <ul className="divide-y divide-rule border-y border-rule">
+    <Section id="projects" n={2} code="thao.projects()" title="Projects">
+      <AgentProject />
+      <ul className="mt-4 grid gap-4 sm:grid-cols-2">
         {projects.map((p) => (
-          <li key={p.slug} className="grid gap-x-8 gap-y-2 py-7 sm:grid-cols-[4rem_1fr]">
-            <span className="font-mono text-[0.8125rem] text-muted sm:pt-1.5">{p.year}</span>
-            <div>
-              <h3 className="text-xl font-bold tracking-[-0.01em]">{p.name}</h3>
-              {p.badge && (
-                <p className="mt-1.5 inline-block rounded-sm bg-ochre-wash px-2 py-0.5 text-[0.875rem] font-medium text-ochre">{p.badge[locale]}</p>
+          <li key={p.slug} className="panel flex flex-col overflow-hidden">
+            <div className="aspect-[2/1] border-b border-rule bg-raised">
+              {p.image ? (
+                <Image
+                  src={p.image.src}
+                  alt={p.image.alt}
+                  width={1280}
+                  height={590}
+                  sizes="(min-width: 640px) 22rem, 100vw"
+                  className="h-full w-full object-cover object-top"
+                />
+              ) : (
+                <Scores />
               )}
-              <p className="mt-3 max-w-[36rem] text-muted">{p.summary[locale]}</p>
-              <p className="mt-3 text-[0.875rem] text-muted">{p.tags.join(", ")}</p>
-              {(p.link || p.repo) && (
-                <p className="mt-3 flex gap-5 text-[0.95rem] font-medium">
-                  {p.link && (
-                    <a href={p.link} target="_blank" rel="noreferrer" className="text-teal underline-offset-4 hover:underline">
-                      {locale === "vi" ? "Xem demo" : "View demo"}
-                    </a>
-                  )}
-                  {p.repo && (
-                    <a href={p.repo} target="_blank" rel="noreferrer" className="text-teal underline-offset-4 hover:underline">
-                      {locale === "vi" ? "Xem mã nguồn" : "View source"}
-                    </a>
-                  )}
-                </p>
-              )}
+            </div>
+            <div className="flex flex-1 flex-col p-5">
+              <h3 className="text-lg leading-snug font-semibold">{p.name}</h3>
+              <p className="mt-0.5 text-[0.9375rem] text-muted">
+                {p.credit}, {p.year}
+              </p>
+              {p.badge && <p className="mt-1 text-[0.9375rem] font-semibold text-accent">{p.badge}</p>}
+              <p className="mt-3 mb-4 leading-normal">{p.summary}</p>
+              <Tags items={p.tags} />
+              <p className="mt-auto flex flex-wrap gap-2 pt-5">
+                {p.link && <OutLink href={p.link} label="Live demo" of={p.name} />}
+                {p.repo && <OutLink href={p.repo} label="Source" of={p.name} />}
+              </p>
             </div>
           </li>
         ))}
       </ul>
-    </Cell>
+    </Section>
+  );
+}
+
+/** Three near-identical bars are the finding: no method wins. */
+function Scores() {
+  return (
+    <dl className="flex h-full flex-col justify-center gap-2.5 px-5 text-[0.9375rem]">
+      {legalScores.map((s) => (
+        <div key={s.method} className="grid grid-cols-[3.75rem_1fr_2.25rem] items-center gap-3">
+          <dt>{s.method}</dt>
+          <dd className="order-last text-right font-mono text-[0.875rem] font-semibold">{s.score.toFixed(2)}</dd>
+          <dd aria-hidden="true" className="h-2.5 rounded-full bg-rule">
+            <span className="block h-full rounded-full bg-muted" style={{ width: `${(s.score / 5) * 100}%` }} />
+          </dd>
+        </div>
+      ))}
+    </dl>
   );
 }
