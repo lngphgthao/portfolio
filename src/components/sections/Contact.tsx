@@ -31,10 +31,9 @@ export function Contact() {
   }
 
   return (
-    <Section id="contact" n={7} code="thao.contact()" title="Contact">
-      <div className="panel p-5">
-        <p className="max-w-[36rem]">{c.intro}</p>
-        <p className="mt-2 flex flex-wrap gap-x-6">
+    <Section major id="contact" n={5} code="thao.contact()" title="Contact" lead={c.intro}>
+      <div className="grid gap-x-14 gap-y-6 xl:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+        <p className="flex flex-wrap content-start gap-x-6">
           <a href={`mailto:${profile.email}`} className="text-link inline-flex min-h-11 items-center">
             {profile.email}
           </a>
@@ -43,7 +42,7 @@ export function Contact() {
           </a>
         </p>
 
-        <form onSubmit={onSubmit} className="mt-4 grid gap-4 border-t border-rule pt-5 sm:grid-cols-2">
+        <form onSubmit={onSubmit} className="grid gap-4 sm:grid-cols-2">
           {/* honeypot for bots */}
           <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
           <label>

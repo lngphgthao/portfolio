@@ -3,29 +3,27 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /*
-  Blue-black page, quiet panels, one kumquat accent.
+  Blue-black or white page, quiet panels, one kumquat accent.
   accent   links, primary action, current state
   code-*   syntax colours, inside code only
-  heat     contribution calendar, idle light and kumquat leaves
+  leaf     idle light and kumquat leaves
 */
 :root {
-  --page: #f4f6f8;
-  --panel: #ffffff;
-  --raised: #e9edf1;
-  --rule: #d3dae1;
+  --page: #ffffff;
+  --panel: #f5f7f9;
+  --raised: #edf0f3;
+  --rule: #d5dbe2;
   --edge: #7d8792;
-  --ink: #151a21;
-  --muted: #535e6b;
-  --accent: #a84300;
+  --ink: #0d1117;
+  --muted: #4b5563;
+  --accent: #b24300;
   --accent-ink: #ffffff;
   --code-call: #0b5cad;
   --code-name: #6b3fa0;
   --code-value: #1f6b3a;
-  --heat-0: #e3e8ed;
-  --heat-1: #b5dcc0;
-  --heat-2: #7cbd8f;
-  --heat-3: #3f8f59;
-  --heat-4: #1d5f35;
+  --leaf: #3f8f59;
+  /* Thin strokes wash out on white, so the light cut of the serif is regular here. */
+  --font-weight-light: 400;
   color-scheme: light;
 }
 
@@ -42,11 +40,8 @@
   --code-call: #7cc4ff;
   --code-name: #c9a8ff;
   --code-value: #8fdca5;
-  --heat-0: #1a222d;
-  --heat-1: #1d4a34;
-  --heat-2: #2c7a50;
-  --heat-3: #48b075;
-  --heat-4: #95ecb4;
+  --leaf: #48b075;
+  --font-weight-light: 300;
   color-scheme: dark;
 }
 
@@ -60,10 +55,12 @@
   --color-accent: var(--accent);
   --color-accent-ink: var(--accent-ink);
   --font-sans: var(--font-hanken), system-ui, sans-serif;
+  --font-serif: var(--font-newsreader), Georgia, serif;
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
 }
 
 html {
+  scrollbar-gutter: stable;
   scrollbar-color: var(--rule) transparent;
   --glide: cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -90,6 +87,23 @@ body {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
   border-radius: 4px;
+}
+
+/* Side menu and page. The menu can be hidden, which leaves a narrow strip with its button. */
+@media (min-width: 64rem) {
+  .frame {
+    display: grid;
+    grid-template-columns: 15rem minmax(0, 1fr);
+  }
+  [data-side="closed"] .frame {
+    grid-template-columns: 3.5rem minmax(0, 1fr);
+  }
+  [data-side="closed"] .side {
+    padding-left: 0.375rem;
+  }
+  [data-side="closed"] .side-part {
+    display: none;
+  }
 }
 
 @layer components {
@@ -153,60 +167,145 @@ body {
 }
 
 /* Native <details> that eases open where supported and simply opens elsewhere. */
-.disclosure {
-  interpolate-size: allow-keywords;
-}
-.disclosure > summary {
-  list-style: none;
-}
-.disclosure > summary::-webkit-details-marker {
-  display: none;
+.drawer[open] {
+  display: block;
 }
 
-.wheel,
-.load {
+/*
+  The opening. While it plays, only the first cell's code is on screen and a canvas draws the name.
+  A script in layout.tsx sets data-intro before the first paint; without it, none of this applies.
+*/
+.star {
+  display: none;
+}
+.waits,
+.name {
+  transition: opacity 900ms var(--glide);
+}
+.name {
+  transition-duration: 300ms;
+}
+html[data-intro] {
+  overflow: hidden;
+}
+html[data-intro] .waits {
+  opacity: 0;
+  pointer-events: none;
+}
+html[data-intro] .name {
+  opacity: 0;
+  transition: none;
+}
+html[data-intro] .count {
+  display: none;
+}
+html[data-intro] .star {
+  display: inline;
+}
+html[data-intro="first"] #top code {
+  animation: type 480ms steps(16) 150ms backwards;
+}
+
+.year rect {
+  fill: var(--rule);
   transform-box: fill-box;
   transform-origin: center;
 }
-.load {
-  transform-origin: bottom;
+.year rect:not([data-level="0"]) {
+  fill: var(--accent);
+}
+.year rect[data-level="1"] {
+  fill-opacity: 0.4;
+}
+.year rect[data-level="2"] {
+  fill-opacity: 0.62;
+}
+.year rect[data-level="3"] {
+  fill-opacity: 0.82;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .disclosure::details-content {
-    block-size: 0;
-    overflow: clip;
-    transition:
-      block-size 420ms var(--glide),
-      content-visibility 420ms allow-discrete;
+  .drawer[open] {
+    animation: slide 260ms var(--glide);
   }
-  .disclosure[open]::details-content {
-    block-size: auto;
+  .reveal {
+    animation: reveal 500ms var(--glide) backwards;
   }
-  .ride[data-ride="wait"] {
-    transform: translateX(calc(-50vw - 100%));
+  .token {
+    animation: token 500ms var(--glide) backwards;
   }
-  .ride[data-ride="go"] {
-    animation: ride 2.6s var(--glide);
+  @supports (animation-timeline: view()) {
+    .fill {
+      animation: fill linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% cover 18%;
+      transform-origin: left;
+    }
+    /* Screenshots lie back, then stand up as you reach them. */
+    .stand {
+      animation: stand linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% cover 42%;
+      transform-origin: bottom;
+    }
+    .thread {
+      animation: thread linear backwards;
+      animation-timeline: view();
+      animation-range: entry 40% cover 62%;
+      transform-origin: top;
+    }
   }
-  .ride[data-ride="go"] .wheel {
-    animation: wheel 2.6s var(--glide);
+  .year[data-draw="wait"] rect {
+    fill: var(--rule) !important;
+    fill-opacity: 1 !important;
   }
-  .ride[data-ride="go"] .load {
-    animation: load 0.32s ease-in-out 6 alternate;
+  .year[data-draw="go"] rect:not([data-level="0"]) {
+    animation: light 500ms var(--glide) backwards;
   }
 }
-@keyframes ride {
+@keyframes light {
   from {
-    transform: translateX(calc(-50vw - 100%));
+    fill: var(--rule);
+    fill-opacity: 1;
+  }
+  40% {
+    transform: scale(1.25);
   }
 }
-@keyframes wheel {
+@keyframes slide {
   from {
-    transform: rotate(-1080deg);
+    transform: translateX(-100%);
   }
 }
-@keyframes load {
-  to {
-    transform: rotate(2.5deg);
+@keyframes reveal {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+}
+/* Tokens start joined up, then split apart. */
+@keyframes token {
+  from {
+    background: transparent;
+    color: var(--ink);
+    padding-inline: 0;
+  }
+}
+@keyframes type {
+  from {
+    clip-path: inset(0 calc(100% - 1rem) 0 0);
+  }
+}
+@keyframes fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes stand {
+  from {
+    transform: perspective(900px) rotateX(48deg) scale(0.9);
+  }
+}
+@keyframes thread {
+  from {
+    transform: scaleY(0);
   }
 }

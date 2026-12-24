@@ -22,16 +22,17 @@ This is a claim about working systems, not about production use: the agent has h
 
 ## Operating Context
 
-- Single-page site with these sections: intro, Projects, Highlights, Journey, GitHub activity, Tech stack and Contact.
-- Visitors can use a command palette, switch between light and dark themes, follow links to GitHub and use a contact form.
-- Personal content lives in `src/content/profile.ts`; interface copy lives in `src/lib/ui.ts`.
+- The main page is the portfolio for recruiters: an opening, an intro only about Thao, then Projects, Skills, Journey and Contact as separate parts.
+- Extra pages add depth and a warmer, still professional voice: one page per project (Vectoriis with the agent replay, legal fine-tuning, Nature Explorer), Studies, About me and Notes.
+- Visitors can hide the side menu, switch between light and dark themes, follow links to GitHub and use a contact form.
+- Personal content lives in `src/content/`; interface copy lives in `src/lib/ui.ts`.
 
 ## Capabilities and Constraints
 
 - Existing stack: Next.js 15 (App Router), React 19, TypeScript, Tailwind CSS 4 and Framer Motion.
 - **English only.** The Vietnamese version was removed on purpose; `/vi` and `/en` redirect to `/`.
 - The contact form sends email through Resend and needs `RESEND_API_KEY` and `CONTACT_TO_EMAIL`.
-- GitHub data refreshes every six hours. The contribution calendar needs `GITHUB_TOKEN`; without it, the site shows basic public stats only.
+- GitHub data refreshes every six hours and needs no token. The contribution chart is read from the public profile page; if GitHub changes that page, the footer leaves the chart out.
 - The GitHub username is `lngphgthao`; the site handle and LinkedIn username are `lngphthao`. The spellings differ, so do not "correct" one to match the other.
 
 **Undecided**
@@ -53,9 +54,21 @@ The December 2026 redesign keeps the notebook concept at the user's request: eac
 - **Tet Planner:** Lunar New Year planning app; Best Capstone Project, NAB WeCamp Batch 9 (2025). Team project.
 - **Vietnamese legal fine-tuning:** team course project comparing LoRA, LoRA+ and PiSSA; no meaningful difference between them. Its repository contains no DoRA results. Source: https://github.com/TuTTC/LoRA-vs-PiSSA-LegalSLM
 - **Telesales agent results** (synthetic scenarios, one run per version, automatic scoring): tasks completed 26/32 without memory and 32/32 with it; context carried over 0/104 and 97/104; redundant questions 17/26 and 2/11; policy search Recall@5 54/59. Sources: `docs/reports/eval-report.md` and `rag-report.md` in the agent repository.
-- **CV:** `public/cv.pdf`.
+- **Nature Explorer:** Three.js course game, team of four. Thao built the graphics core, as its README records. Source: https://github.com/lngphgthao/cs105-computer-graphic
+- **CV:** `public/cv.pdf`. It is the source for the GPA (8.82/10), graduation date (January 2027), certificates and UIT Data Science 2025.
+- **Certificate dates:** from Thao's own files: Google AI Professional Certificate, 28 Jun 2026; Google Agile Essentials, 27 Sep 2025. For Google Data Analysis with Python only three course certificates were found (2 to 4 Jul 2026), so the site shows the year from the CV.
 - **UIT Global Scholarship** and **IELTS 7.5**.
 - Live public GitHub data.
+
+- **Course projects on Studies:** facts and figures come from the teams' own reports for CS221, CS229, CS231 and CS419 (in Thao's uni folder, not in this repository). Thao's own part is recorded only for CS229.
+- **Uni life:** confirmed by Thao on 24 Dec 2026: class leader of KHMT2023.4 since 2023, Mùa Hè Xanh 2025, Xuân Tình Nguyện 2026, beginner Korean. On 25 Dec 2026 Thao described the volunteer work: posters, toys, performances and a play for a play day introducing children to technology. Also on 25 Dec 2026: what the class leader role involves, Outstanding Class Leader 2025, UIT Leader Club (communications, poster design), Tempo Run 2023 (UIT AI club, signboard detection), and *To All the Boys I've Loved Before* as a favourite series, books and films.
+- **Marks:** Thao asked for the best specialised subjects to be picked from the transcript. Shown: the six at 9.0 or higher. Semester averages and subjects are shown at Thao's request (25 Dec 2026). Do not publish the transcript itself, other marks or the student ID.
+- **Notes:** condensed from Thao's own maths notes.
+- **Reading list:** placeholders Thao asked for, except the book marked as being read.
+
+**In progress, shown by name only**
+
+- The undergraduate thesis and the incident investigation agent. Thao is not ready to showcase them: no results, repository links or claims until Thao says so.
 
 **Available from Thao, not in the repository yet**
 
@@ -67,7 +80,9 @@ The December 2026 redesign keeps the notebook concept at the user's request: eac
 - Metrics, competition placement, users, deployments or testimonials.
 - Thao's individual role in Tet Planner or the legal fine-tuning project, which has not been recorded.
 - Sole credit for team projects, including telesales agent features outside Thao's confirmed work.
-- Listening entries: "Your favorite album" by "Artist" in `src/content/profile.ts` is placeholder text, not a fact.
+- Thao's result or role in Tempo Run, or dates for UIT Leader Club.
+- Favourite music, or where the volunteer play day was held and how many children came.
+- An internship start date, which Thao has not given.
 
 ## Product Principles
 

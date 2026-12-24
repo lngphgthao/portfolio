@@ -1,63 +1,101 @@
 import Image from "next/image";
+import Link from "next/link";
 import { OutLink } from "@/components/OutLink";
+import { Bars, ResultsTable } from "@/components/Results";
 import { Section, Tags } from "@/components/Section";
-import { AgentProject } from "@/components/sections/AgentProject";
-import { legalScores, projects } from "@/content/profile";
+import { agentProject as agent, building, legalScores, profile, projects, type Project } from "@/content/profile";
+import { hasPage } from "@/content/site";
+import type { GithubStats } from "@/lib/github";
 
-export function Projects() {
+/** Every project reads the same way: what it is on the left, the evidence on the right. */
+export function Projects({ stats }: { stats: GithubStats | null }) {
   return (
-    <Section id="projects" n={2} code="thao.projects()" title="Projects">
-      <AgentProject />
-      <ul className="mt-4 grid gap-4 sm:grid-cols-2">
-        {projects.map((p) => (
-          <li key={p.slug} className="panel flex flex-col overflow-hidden">
-            <div className="aspect-[2/1] border-b border-rule bg-raised">
-              {p.image ? (
-                <Image
-                  src={p.image.src}
-                  alt={p.image.alt}
-                  width={1280}
-                  height={590}
-                  sizes="(min-width: 640px) 22rem, 100vw"
-                  className="h-full w-full object-cover object-top"
-                />
-              ) : (
-                <Scores />
-              )}
+    <Section major id="projects" n={2} code="thao.projects()" title="Projects" lead="Four finished pieces of work, all built in teams.">
+      <Row slug={agent.slug} name={agent.name} meta={agent.context} summary={agent.summary} part={agent.contribution} tags={agent.tags} repo={agent.repo} lead>
+        <div className="panel p-5 sm:p-7">
+          <ResultsTable rows={agent.results.rows} note={agent.results.note} caption="What memory changed in testing" />
+        </div>
+      </Row>
+      {projects.map((p) => (
+        <Row key={p.slug} {...p} meta={`${p.credit}, ${p.year}`}>
+          {p.image ? (
+            <Image
+              src={p.image.src}
+              alt={p.image.alt}
+              width={1280}
+              height={p.image.height}
+              sizes="(min-width: 1280px) 36rem, (min-width: 768px) 44rem, 100vw"
+              className="stand h-auto w-full rounded-[10px] border border-rule"
+            />
+          ) : (
+            <div className="panel p-5 sm:p-7">
+              {/* Near-identical bars are the finding: no method wins. */}
+              <p className="mb-5 font-semibold">Mean score out of 5, by an AI judge</p>
+              <Bars items={legalScores.map((s) => ({ label: s.method, value: s.score }))} max={5} digits={2} />
             </div>
-            <div className="flex flex-1 flex-col p-5">
-              <h3 className="text-lg leading-snug font-semibold">{p.name}</h3>
-              <p className="mt-0.5 text-[0.9375rem] text-muted">
-                {p.credit}, {p.year}
-              </p>
-              {p.badge && <p className="mt-1 text-[0.9375rem] font-semibold text-accent">{p.badge}</p>}
-              <p className="mt-3 mb-4 leading-normal">{p.summary}</p>
-              <Tags items={p.tags} />
-              <p className="mt-auto flex flex-wrap gap-2 pt-5">
-                {p.link && <OutLink href={p.link} label="Live demo" of={p.name} />}
-                {p.repo && <OutLink href={p.repo} label="Source" of={p.name} />}
-              </p>
-            </div>
-          </li>
-        ))}
-      </ul>
+          )}
+        </Row>
+      ))}
+
+      <div className="border-t border-rule pt-12">
+        <h3 className="font-serif text-[1.75rem] leading-tight tracking-[-0.02em]">Building now</h3>
+        <ul className="mt-5 grid gap-x-12 gap-y-5 sm:grid-cols-2">
+          {building.map((b) => (
+            <li key={b.name}>
+              <p className="font-semibold">{b.name}</p>
+              <p className="max-w-[26rem] text-muted">{b.text}</p>
+            </li>
+          ))}
+        </ul>
+        <GithubLine stats={stats} />
+      </div>
     </Section>
   );
 }
 
-/** Three near-identical bars are the finding: no method wins. */
-function Scores() {
+type RowProps = Pick<Project, "slug" | "name" | "summary" | "tags" | "badge" | "link" | "linkLabel" | "repo"> & { meta: string; part?: string; lead?: boolean; children: React.ReactNode };
+
+function Row({ slug, name, meta, badge, summary, part, tags, link, linkLabel, repo, lead, children }: RowProps) {
   return (
-    <dl className="flex h-full flex-col justify-center gap-2.5 px-5 text-[0.9375rem]">
-      {legalScores.map((s) => (
-        <div key={s.method} className="grid grid-cols-[3.75rem_1fr_2.25rem] items-center gap-3">
-          <dt>{s.method}</dt>
-          <dd className="order-last text-right font-mono text-[0.875rem] font-semibold">{s.score.toFixed(2)}</dd>
-          <dd aria-hidden="true" className="h-2.5 rounded-full bg-rule">
-            <span className="block h-full rounded-full bg-muted" style={{ width: `${(s.score / 5) * 100}%` }} />
-          </dd>
+    <article id={slug} aria-labelledby={`${slug}-title`} className="grid scroll-mt-16 gap-x-14 gap-y-8 border-t border-rule py-14 first:border-0 first:pt-4 lg:scroll-mt-0 xl:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] xl:items-center xl:py-20">
+      <div>
+        <h3 id={`${slug}-title`} className="font-serif text-[2.125rem] leading-[1.12] tracking-[-0.02em] text-balance">
+          {name}
+        </h3>
+        <p className="mt-2 text-[0.9375rem] text-muted">{meta}</p>
+        {badge && <p className="mt-1 text-[0.9375rem] font-semibold text-accent">{badge}</p>}
+        <p className="mt-5 max-w-[34rem] text-lg leading-normal">{summary}</p>
+        {part && <p className="mt-3 max-w-[34rem] text-muted">{part}</p>}
+        <div className="mt-5">
+          <Tags items={tags} />
         </div>
-      ))}
-    </dl>
+        <p className="mt-6 flex flex-wrap gap-2">
+          {hasPage(slug) && (
+            <Link href={`/projects/${slug}`} className={`button ${lead ? "button-primary" : ""}`}>
+              {lead ? "Watch it take a call" : "Read more"}
+              <span className="sr-only"> ({name})</span>
+            </Link>
+          )}
+          {link && <OutLink href={link} label={linkLabel ?? "Live demo"} of={name} />}
+          {repo && <OutLink href={repo} label="Source" of={name} />}
+        </p>
+      </div>
+      <div>{children}</div>
+    </article>
+  );
+}
+
+function GithubLine({ stats }: { stats: GithubStats | null }) {
+  const langs = stats?.languages.slice(0, 3) ?? [];
+  const link = (
+    <a href={`https://github.com/${profile.github}`} target="_blank" rel="noreferrer" className="text-link inline-block py-2 text-ink">
+      GitHub
+    </a>
+  );
+  if (!stats) return <p className="mt-8 text-muted">More on {link}</p>;
+  return (
+    <p className="mt-8 text-muted">
+      My {link} has {stats.repos} public repositories{langs.length > 0 && `, mostly ${new Intl.ListFormat("en").format(langs)}`}.
+    </p>
   );
 }

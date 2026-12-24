@@ -1,11 +1,8 @@
-import type { IconName } from "@/components/Icon";
-
-export const navItems: { id: string; label: string; icon: IconName }[] = [
-  { id: "projects", label: "Projects", icon: "projects" },
-  { id: "highlights", label: "Highlights", icon: "highlights" },
-  { id: "journey", label: "Journey", icon: "journey" },
-  { id: "github", label: "GitHub", icon: "github" },
-  { id: "contact", label: "Contact", icon: "contact" },
+export const navItems: { id: string; label: string }[] = [
+  { id: "projects", label: "Projects" },
+  { id: "skills", label: "Skills" },
+  { id: "journey", label: "Journey" },
+  { id: "contact", label: "Contact" },
 ];
 
 export const ui = {
@@ -23,15 +20,10 @@ export const ui = {
     ok: "Message sent. I'll reply by email within 24 hours.",
     fail: "The message wasn't sent. Try again in a few minutes, or email me at the address above.",
   },
-  palette: {
-    label: "Command menu",
-    open: "Open command menu",
-    placeholder: "Type a command or search…",
-    navigate: "Go to",
-    actions: "Actions",
-    theme: "Switch light or dark theme",
-    copy: "Copy email address",
-    copied: "Copied",
-    empty: "No results.",
+  side: {
+    label: "Side menu",
+    hide: "Hide side menu",
+    show: "Show side menu",
   },
+  theme: "Switch light or dark theme",
 } as const;

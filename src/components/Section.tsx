@@ -1,26 +1,28 @@
 import { Cell } from "@/components/Cell";
 
-export function Section({ id, n, code, title, children }: { id: string; n: number; code: string; title: string; children: React.ReactNode }) {
+/** `major` marks the main page's parts: a ruled line, more room and a larger title. */
+export function Section({ id, n, code, title, lead, major, children }: { id: string; n: number; code: string; title: string; lead?: string; major?: boolean; children: React.ReactNode }) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-6 sm:scroll-mt-8 pt-14">
-      <h2 id={`${id}-title`} tabIndex={-1} className="mb-3 text-xl font-bold tracking-[-0.015em] outline-none">
-        {title}
-      </h2>
-      <Cell n={n} code={code} name={title}>
-        {children}
-      </Cell>
+    <section id={id} aria-labelledby={`${id}-title`} className={major ? "scroll-mt-2 pt-14 lg:-scroll-mt-14" : "scroll-mt-20 pt-16 lg:scroll-mt-0"}>
+      <div className={major ? "border-t border-rule pt-16 sm:pt-24" : ""}>
+        <h2
+          id={`${id}-title`}
+          tabIndex={-1}
+          className={`font-serif tracking-[-0.02em] outline-none ${major ? "text-[clamp(2.5rem,5.5vw,4rem)] leading-[1.05] font-light" : "text-[1.75rem] leading-tight"}`}
+        >
+          {title}
+        </h2>
+        {lead && <p className="mt-3 max-w-[36rem] text-lg text-muted">{lead}</p>}
+        <div className={major ? "mt-8" : "mt-4"}>
+          <Cell n={n} code={code} name={title}>
+            {children}
+          </Cell>
+        </div>
+      </div>
     </section>
   );
 }
 
 export function Tags({ items }: { items: string[] }) {
-  return (
-    <ul className="flex flex-wrap gap-1.5">
-      {items.map((t) => (
-        <li key={t} className="rounded-[5px] bg-raised px-2 py-0.5 font-mono text-[0.8125rem] text-muted">
-          {t}
-        </li>
-      ))}
-    </ul>
-  );
+  return <p className="font-mono text-[0.8125rem] leading-relaxed text-muted">{items.join(", ")}</p>;
 }

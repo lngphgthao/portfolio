@@ -1,6 +1,6 @@
 ---
 name: Le Ngoc Phuong Thao portfolio
-description: A quiet, precise one-column notebook on blue-black, with one kumquat accent.
+description: An elegant notebook on blue-black, a light serif beside code, one kumquat accent and one 3D scene.
 colors:
   night: "#0a0d12"
   panel: "#11161d"
@@ -14,22 +14,29 @@ colors:
   code-call: "#7cc4ff"
   code-name: "#c9a8ff"
   code-value: "#8fdca5"
-  light-page: "#f4f6f8"
-  light-panel: "#ffffff"
-  light-ink: "#151a21"
-  light-muted: "#535e6b"
-  light-kumquat: "#a84300"
+  light-page: "#ffffff"
+  light-panel: "#f5f7f9"
+  light-ink: "#0d1117"
+  light-muted: "#4b5563"
+  light-kumquat: "#b24300"
 typography:
   display:
-    fontFamily: "Hanken Grotesk, system-ui, sans-serif"
-    fontSize: "clamp(1.75rem, 7vw, 2.5rem)"
-    fontWeight: 700
-    lineHeight: 1.1
-    letterSpacing: "-0.025em"
+    fontFamily: "Newsreader, Georgia, serif"
+    fontSize: "min(9.45vw, 16.2svh, 8.55rem), min(14.4vw, 15.3svh) below 1024px"
+    fontWeight: 300
+    lineHeight: 1.04
+    letterSpacing: "-0.03em"
+  section:
+    fontFamily: "Newsreader, Georgia, serif"
+    fontSize: "clamp(2.5rem, 5.5vw, 4rem)"
+    fontWeight: 300
+    lineHeight: 1.05
+    letterSpacing: "-0.02em"
   title:
-    fontFamily: "Hanken Grotesk, system-ui, sans-serif"
-    fontSize: "1.125rem"
-    fontWeight: 600
+    fontFamily: "Newsreader, Georgia, serif"
+    fontSize: "1.375rem to 2.125rem"
+    fontWeight: 400
+    letterSpacing: "-0.02em"
   body:
     fontFamily: "Hanken Grotesk, system-ui, sans-serif"
     fontSize: "1.0625rem"
@@ -76,44 +83,57 @@ components:
 
 ## Overview
 
-Crisp, modern and easy to skim. The structure follows the reference the owner chose, andresilva.tech: one narrow column, small titles and quiet panels. The notebook is the idea that ties it together: each section is a cell with a line of code and its output. Personality stays small: a kumquat accent, cells that run, a working memory switch and a motorbike carrying a kumquat tree home in the footer.
+Elegant and coded in equal parts: a light serif for names and titles, a code line and its output for everything below them. The notebook is the idea that ties it together. Each part of the main page is one cell, with `In [2]:` and `Out[2]:` in the left margin as in Jupyter.
 
-The owner rejected looks that were too playful, too flashy or too plain, large illustrations, pages styled as an object, and a patterned background.
+The bold moment is the opening. The first cell runs, a turning cloud of points settles into Thao's name the way a diffusion model works from noise to a picture, and the Vietnamese accents land last. After that the page is quiet: the intro is only about Thao, and Projects, Skills, Journey and Contact each stand alone with a ruled line and real space around them.
+
+The owner rejected looks that were too playful, too flashy or too plain, large illustrations, pages styled as an object, and a patterned background. They later asked for some motion in the background and around the mouse, which the two pieces under Components cover. They also rejected a version that felt cluttered, with the intro tied to the projects and a file explorer at the side.
 
 ## Colors
 
-Tokens live in `src/app/globals.css`. Dark is the default theme; light is available from the switch.
+Tokens live in `src/app/globals.css`. Dark is the default theme; light is available from the switch. The light page is plain white with near-black ink, and the light cut of Newsreader (300) becomes regular (400) there, because thin strokes and kumquat washed out on the earlier grey.
 
 - **Kumquat:** links, the primary action and current state. The light theme uses a darker burnt shade so text passes contrast.
 - **Edge:** form field borders, at 3:1 or better.
 - **Code colours:** blue for calls, violet for argument names, green for values. Inside code only.
-- **Heat 0 to 4:** greens for the contribution calendar, the idle kernel light and the footer tree.
+- **Leaf:** green for the idle kernel light.
 
 ## Typography
 
-Hanken Grotesk, with the Vietnamese subset, carries all reading text. Hierarchy comes from weight and small size steps. Numbers in tables use tabular figures. JetBrains Mono is for notebook parts and data: the toolbar, cell inputs, run counts, DataFrame headers, dates, measured values, stack tags and agent node names. Never for sentences or headings.
+Newsreader, with the Vietnamese subset, carries the name, titles and opening lines. It stays light at large sizes and is never used for controls or long text. Hanken Grotesk carries reading text and controls. JetBrains Mono is for notebook parts and data: file names, cell inputs, run counts, dates, measured values, stack tags and agent node names. Never for sentences or headings.
 
 ## Layout
 
-One column, 47rem at most, with 16px side padding on phones and 24px above 640px. Sections are 56px apart. Project cards pair up above 640px. Phones show six months of the calendar.
+A 15rem side column from 1024px (3.5rem when hidden), then the page. The page keeps a 6.5rem left margin for the In and Out counts; below 1024px the count moves inside the code line and Out is dropped. The main page (`<Page wide>`) grows to 76rem; other pages stop at 56.5rem.
+
+Main page parts use `<Section major>`: 56px, a ruled line, 96px, the title, one lead line, then the cell. The intro fills the first screen. Every project uses the same row: what it is on the left, the evidence on the right, never alternating.
 
 ## Elevation & Depth
 
-Flat. Panels separate by tone and a 1px rule. Only the command menu casts a shadow.
+Flat, apart from two uses of perspective: the skill space, and project screenshots that lie back and stand up as they scroll into view. Panels separate by tone and a 1px rule. Only the command menu casts a shadow.
 
 ## Shapes
 
-10px panels, 8px controls, 5px tags. Dashed borders mean missing or optional: forgotten facts and side paths in the agent diagram.
+10px panels, 8px controls, 5px tags. Dashed borders mean missing or optional: facts not yet recalled, skipped steps, side paths in the agent diagram and work in progress.
 
 ## Components
 
-- **Cell:** a title, a one-line code input with a run button, then the output. The run count hangs in the left margin from 1024px and sits inside the input below that. Running shows `[*]`, takes the next count and replays the output; it never resets what a visitor typed or opened.
-- **Toolbar:** file name, kernel light, section links, command menu and theme switch. Sticky from 640px. The light is green when idle and kumquat while a cell runs.
-- **DataFrame:** Highlights only, with lower-case columns and an index from 0.
+- **Opening:** plays on the main page only, once per visit, for about three seconds. A script in `layout.tsx` sets `data-intro` before the first paint; elements marked `.waits` stay hidden until it ends. The points are sampled from the real letters, so the drawing and the text line up. A key, a click, a scroll or the Skip button ends it. It never plays with reduced motion, without JavaScript or when a link points to a section, and a timer uncovers the page if anything fails. Running the first cell plays it again.
+- **Name:** accent marks in kumquat, made by laying the plain letter over the marked one.
+- **Skill map:** Thao's tools as words in 3D, one cluster per skill area, drawn on a plain canvas without a 3D library. Picking an area turns it to the front and draws lines to its tools. The picked words are semibold; all others use the light weight (300, or 400 on white). Positions are set by hand and the lead line says so. It has a pause button, stops off screen, and with reduced motion it stands still but can still be turned. The canvas is hidden from screen readers; the list beside it is the full content.
+- **Journey thread:** dates on the left, one line that draws itself as you scroll.
+- **Streamed replies and result bars:** agent replies appear word by word; result bars fill as they scroll into view.
+- **Cell:** a one-line code input with a run button, then the output. Running shows `[*]`, takes the next count and replays the output; it never resets what a visitor typed or opened.
+- **Notebook bar:** the open file's name and, for `.ipynb` pages, the kernel light: green when idle, kumquat while a cell runs. `.md` pages read as plain text and have no kernel.
+- **Side navigation:** from the top: the logo with the button that hides the menu, four pages in plain text, and one ruled-off row with GitHub, LinkedIn and email on the left and the theme switch on the right. Hiding it leaves a narrow strip with only that button; the choice is remembered and applied before the first paint. The open page shows an outline, and a kumquat marker slides to where the visitor is. Project pages sit under Portfolio. Below 1024px it becomes a sticky bar and a drawer.
 - **Buttons:** 44px high. One primary style, one quiet style. Outbound links carry the out icon.
+- **Small demos:** each extra page gets at most one, tied to its content: questions turned into logic, greetings split into tokens, a vector you can turn.
 - **Icons:** drawn in `Icon.tsx` on a 20px grid with a 1.6 stroke.
-- **Memory demo:** two-state switch. Both replies share one grid cell, so the page never jumps.
-- **Footer ride:** plays once when reached. With reduced motion, the bike is already parked.
+- **Agent replay:** on the Vectoriis page, one call stepping through the agent graph, with a memory switch and a pause button. It plays once when first seen. Both calls share one grid cell and every line keeps its space, so the page never jumps. The finished call is the default, so it reads without JavaScript or motion.
+- **Contribution year:** the footer shows the last year on GitHub, one column per week, in kumquat. The weeks light up in order when first reached; with reduced motion they are already lit. Phones show the latest months. If GitHub can't be read, the chart is left out.
+- **Background field:** about a hundred faint points at different depths, left over from the opening. They shift with scrolling and drift only while someone is active, then settle within five seconds. The mouse works like a search query: in empty space, its five nearest points connect to it and turn into ranked results, `[1]` to `[5]`, set like the cell counts. Numbers never land on content, and over content they go away. A click sends a wave through them. The field sits behind everything, and is not drawn with reduced motion.
+- **Bracket cursor:** the brackets of a cell count such as `[1]`, with the mouse where the number would be. They keep the proportions of JetBrains Mono, square corners included, and open up to frame a link or button. The frame follows what is visible, never the larger click area: 5px on every side of the words, the icon or the box, and one 28px height for icons and for words up to body size. On the logo it lands on the logo's own brackets. The normal cursor stays. The brackets hide in form fields, after a second without movement, on touch screens and with reduced motion.
+- **Logo:** `[ lngphthao ]`, the handle in Newsreader without accents, between kumquat brackets in JetBrains Mono. The full name is kept for the intro. The browser tab icon is the brackets alone, `[]`.
 
 ## Do's and Don'ts
 
@@ -121,9 +141,12 @@ Flat. Panels separate by tone and a 1px rule. Only the command menu casts a shad
 - **Do** keep every text pair at 4.5:1 or better in both themes.
 - **Do** use a real screenshot for a project when one exists.
 - **Do** keep content readable before JavaScript runs.
+- **Do** give each part one job. The intro says who Thao is; the work belongs to Projects.
 
 ### Don't:
-- **Don't** add a background pattern; the page stays plain.
+- **Don't** add a background pattern or make the background field denser, brighter or always moving.
 - **Don't** add a second accent colour, glows or gradients.
-- **Don't** let illustrations compete with the work.
-- **Don't** fade in every section or replace the cursor.
+- **Don't** box content that a line or some space can separate.
+- **Don't** let illustrations compete with the work, or add a second 3D scene.
+- **Don't** put a scroll-driven element inside `overflow-hidden`; it stops the effect. Use `overflow-clip`.
+- **Don't** fade in every section, or hide the normal cursor.

@@ -1,6 +1,7 @@
 
 export const profile = {
   name: "Le Ngoc Phuong Thao",
+  nativeName: "Lê Ngọc Phương Thảo",
   handle: "lngphthao",
   github: "lngphgthao",
   email: "phuongthao27102005@gmail.com",
@@ -9,21 +10,31 @@ export const profile = {
   location: "Ho Chi Minh City",
   // Add a square photo to public/ and set its path here, for example "/photo.jpg".
   photo: "",
-  about: [
-    "I'm a final-year Computer Science student at the University of Information Technology (UIT, VNU-HCM), looking for an AI/ML internship.",
-    "I care about taking models past the notebook: data, training, evaluation and deployment.",
+  pitch: "I build AI systems that run end to end, from data to deployment.",
+  about: "I'm a final-year Computer Science student at the University of Information Technology (UIT, VNU-HCM), looking for an AI/ML internship.",
+  proof: "My team's telesales agent, Vectoriis, completed 32 of 32 test tasks with memory and 26 of 32 without it.",
+  facts: [
+    { label: "GPA", value: "8.82 / 10" },
+    { label: "Graduating", value: "January 2027" },
+    { label: "Focus", value: "NLP, LLM agents" },
+    { label: "English", value: "IELTS 7.5" },
   ],
-  stack: {
-    core: ["Python", "PyTorch", "scikit-learn", "Pandas", "SQL", "Git"],
-    familiar: ["TypeScript", "React", "Next.js", "FastAPI", "Docker", "Hugging Face"],
-  },
 };
 
-export const highlights: { title: string; detail: string }[] = [
-  { title: "Best Capstone Project", detail: "Tet Planner, NAB WeCamp Batch 9" },
-  { title: "UIT Global Scholarship", detail: "Awarded for high IELTS score" },
-  { title: "IELTS 7.5", detail: "Comfortable in English-speaking teams" },
-  { title: "Sudo Code 2026", detail: "Competed in a team of three" },
+/** Skills grouped by use. `proof` is the slug of the project that shows them. */
+export const skills: { area: string; items: string[]; proof?: { slug: string; name: string } }[] = [
+  { area: "LLM agents", items: ["LangGraph", "MCP", "Hybrid RAG", "Qdrant", "Langfuse"], proof: { slug: "vectoriis", name: "Vectoriis" } },
+  { area: "Model training", items: ["PyTorch", "Hugging Face", "Unsloth", "Quantization"], proof: { slug: "legal-slm", name: "Fine-tuning for Vietnamese law" } },
+  { area: "Backend and deployment", items: ["FastAPI", "PostgreSQL", "Docker"], proof: { slug: "vectoriis", name: "Vectoriis" } },
+  { area: "Web", items: ["TypeScript", "React"], proof: { slug: "tet-planner", name: "Tet Planner" } },
+  { area: "Everyday tools", items: ["Python", "SQL", "scikit-learn", "Pandas", "Git", "Linux"] },
+];
+
+/** Dates are on the certificates. Skills come from the certificate text and Google's course pages. */
+export const certificates = [
+  { name: "Google AI Professional Certificate", skills: "Prompting, research and data analysis with AI, app building, responsible AI", when: "Jun 2026" },
+  { name: "Google Data Analysis with Python", skills: "Python, data structures, NumPy, Pandas", when: "2026" },
+  { name: "Google Agile Essentials", skills: "Scrum, Kanban, sprint planning, backlogs, user stories", when: "Sep 2025" },
 ];
 
 export type Project = {
@@ -34,7 +45,8 @@ export type Project = {
   credit: string;
   tags: string[];
   badge?: string;
-  image?: { src: string; alt: string };
+  linkLabel?: string;
+  image?: { src: string; alt: string; height: number };
   link?: string;
   repo?: string;
 };
@@ -81,14 +93,14 @@ export const agentProject = {
     rows: [
       { measure: "Tasks completed", without: "26 of 32", with: "32 of 32" },
       { measure: "Context carried over", without: "0 of 104", with: "97 of 104" },
-      { measure: "Redundant questions", without: "17 of 26", with: "2 of 11" },
+      { measure: "Redundant questions (lower is better)", without: "17 of 26", with: "2 of 11" },
     ],
     note: "Synthetic test scenarios, one run per version, scored automatically.",
   },
   graph: [
     { node: "input_guardrail", does: "Sorts the message", exit: { node: "handoff_to_human", when: "Medical question, or the customer wants a person" } },
     { node: "resolve_identity", does: "Finds the customer's record", exit: { node: "request_identity", when: "Name or phone number is missing" } },
-    { node: "build_call_brief", does: "Recalls what the customer already said", memory: true },
+    { node: "build_call_brief", does: "Recalls the first chat", memory: true },
     { node: "prefetch", does: "Looks up price and stock" },
     { node: "plan_step", does: "Writes a reply or picks a tool", exit: { node: "tools", when: "More data is needed, then back to planning" } },
     { node: "output_guardrail", does: "Checks the reply against evidence", exit: { node: "retry_node", when: "The reply needs fixing; a safe fallback follows if that fails" } },
@@ -129,10 +141,28 @@ export const projects: Project[] = [
     badge: "Best Capstone, NAB WeCamp 9",
     summary: "An app for planning Lunar New Year: budget, to-dos and visit schedules in one place.",
     tags: ["React", "TypeScript", "Zustand"],
-    image: { src: "/projects/tet-planner.webp", alt: "Tet Planner home page with the headline Plan your Tet with absolute ease" },
+    image: { src: "/projects/tet-planner.webp", alt: "Tet Planner home page with the headline Plan your Tet with absolute ease", height: 590 },
     link: "https://tetplanner-fe-t554.vercel.app",
     repo: "https://github.com/nab-wecamp-tetplanner/tetplanner-fe",
   },
+  {
+    slug: "nature-explorer",
+    name: "Nature Explorer",
+    year: "2026",
+    credit: "Team course project",
+    summary: "A 3D browser game where a rabbit detective searches a forest for five treasures. In a team of four, I built the graphics core: camera, lighting, renderer and render loop.",
+    tags: ["Three.js", "JavaScript"],
+    image: { src: "/projects/nature-explorer.webp", alt: "Nature Explorer title screen with the game logo over a forest", height: 720 },
+    linkLabel: "Play",
+    link: "https://cs105-computer-graphic.vercel.app",
+    repo: "https://github.com/lngphgthao/cs105-computer-graphic",
+  },
+];
+
+/** Work in progress. Deliberately without results or links until Thao is ready to show it. */
+export const building = [
+  { name: "Undergraduate thesis", text: "Mixture-of-Experts classifiers for Vietnamese and English text." },
+  { name: "Incident investigation agent", text: "An LLM agent that looks for the root cause of microservice failures." },
 ];
 
 /** Mean score out of 5 from a Llama-3.3-70B judge, as reported in the repository README. */
@@ -142,29 +172,32 @@ export const legalScores = [
   { method: "PiSSA", score: 3.05 },
 ];
 
-export type JourneyItem = { time: string; title: string; place: string; detail: string; kind: "edu" | "work" | "award" };
+export type JourneyItem = { time: string; title: string; place: string; detail: string };
 
 export const journey: JourneyItem[] = [
   {
     time: "2026",
-    kind: "award",
     title: "Sudo Code 2026",
-    place: "Competition",
-    detail: "Competed with my team.",
+    place: "Women Techmakers HCMC",
+    detail: "Built Vectoriis in a team of three with a mentor.",
   },
   {
     time: "2025",
-    kind: "work",
     title: "NAB WeCamp Batch 9",
     place: "NAB Vietnam",
-    detail: "Training program; our Tet Planner project won Best Capstone Project.",
+    detail: "Training program. Our Tet Planner project won Best Capstone Project.",
   },
   {
-    time: "2023 – present",
-    kind: "edu",
+    time: "2025",
+    title: "UIT Data Science 2025",
+    place: "Competition",
+    detail: "Took part with a team.",
+  },
+  {
+    time: "Sep 2023 – Jan 2027",
     title: "B.Sc. Computer Science",
-    place: "UIT – VNU-HCM",
-    detail: "UIT Global Scholarship (IELTS 7.5).",
+    place: "UIT, VNU-HCM",
+    detail: "Class leader since 2023, named an Outstanding Class Leader in 2025. UIT Global Scholarship, awarded for a high IELTS score. Coursework includes NLP, computer vision, information retrieval and deep learning.",
   },
 ];
 
