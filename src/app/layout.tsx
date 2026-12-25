@@ -10,7 +10,7 @@ const hanken = Hanken_Grotesk({ subsets: ["latin", "vietnamese"], variable: "--f
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains" });
 const serif = Newsreader({ subsets: ["latin", "vietnamese"], axes: ["opsz"], variable: "--font-newsreader" });
 
-const title = `${profile.name}, AI and NLP student`;
+const title = `${profile.name}`;
 const description = `${profile.pitch} Final-year Computer Science student in Ho Chi Minh City, looking for an AI/ML internship.`;
 
 export const metadata: Metadata = {

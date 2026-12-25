@@ -1,10 +1,10 @@
 import { Cell } from "@/components/Cell";
 
-/** `major` marks the main page's parts: a ruled line, more room and a larger title. */
+/** `major` marks the main page's parts: a ruled line, a tint that fades down the page, more room and a larger title. */
 export function Section({ id, n, code, title, lead, major, children }: { id: string; n: number; code: string; title: string; lead?: string; major?: boolean; children: React.ReactNode }) {
   return (
     <section id={id} aria-labelledby={`${id}-title`} className={major ? "scroll-mt-2 pt-14 lg:-scroll-mt-14" : "scroll-mt-20 pt-16 lg:scroll-mt-0"}>
-      <div className={major ? "border-t border-rule pt-16 sm:pt-24" : ""}>
+      <div className={major ? "band pt-16 sm:pt-24" : ""}>
         <h2
           id={`${id}-title`}
           tabIndex={-1}

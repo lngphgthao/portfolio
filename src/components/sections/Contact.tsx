@@ -1,6 +1,8 @@
 "use client";
 import { useState } from "react";
+import { Icon } from "@/components/Icon";
 import { Section } from "@/components/Section";
+import { Socials } from "@/components/Socials";
 import { ui } from "@/lib/ui";
 import { profile } from "@/content/profile";
 
@@ -32,16 +34,14 @@ export function Contact() {
 
   return (
     <Section major id="contact" n={5} code="thao.contact()" title="Contact" lead={c.intro}>
-      <div className="grid gap-x-14 gap-y-6 xl:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
-        <p className="flex flex-wrap content-start gap-x-6">
-          <a href={`mailto:${profile.email}`} className="text-link inline-flex min-h-11 items-center">
-            {profile.email}
+      <div className="max-w-[46rem] space-y-8">
+        <div className="flex flex-wrap gap-6">
+          <Socials boxed />
+          <a href={profile.cv} target="_blank" rel="noreferrer" className="button">
+            <Icon name="download" />
+            {c.cv}
           </a>
-          <a href={profile.linkedin} target="_blank" rel="noreferrer" className="text-link inline-flex min-h-11 items-center">
-            LinkedIn
-          </a>
-        </p>
-
+        </div>
         <form onSubmit={onSubmit} className="grid gap-4 sm:grid-cols-2">
           {/* honeypot for bots */}
           <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />

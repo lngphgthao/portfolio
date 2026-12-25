@@ -16,7 +16,7 @@ export default function AboutPage() {
           </p>
           <p>
             When I&apos;m not training models, I&apos;m probably looking after my class, out with a volunteer campaign, or practising Korean. For the work itself, see{" "}
-            <Link href="/#projects" className="text-link">
+            <Link href="/#projects" className="text-link mx-1.5">
               my projects
             </Link>
             .
@@ -39,22 +39,19 @@ export default function AboutPage() {
       </Part>
 
       <Part title="Three ways to say hello">
-        <ul className="grid gap-4 sm:grid-cols-3">
+        <ul>
           {languages.map((l) => (
-            <li key={l.name} className="panel p-5">
-              <p lang={l.lang} className="flex min-h-11 items-center text-xl font-semibold">
-                {l.pieces.map((p, i) => (
-                  <span key={p} className={`token rounded-[5px] px-1.5 py-1 whitespace-pre ${i % 2 ? "bg-accent text-accent-ink" : "bg-raised"}`} style={{ animationDelay: `${300 + i * 220}ms` }}>
-                    {p}
-                  </span>
-                ))}
+            <li key={l.name} className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-1 border-t border-rule py-5 first:border-0 first:pt-2">
+              <p lang={l.lang} className="greeting font-serif text-[clamp(2.25rem,7vw,3.25rem)] leading-tight font-light tracking-[-0.02em]">
+                <Greeting text={l.greeting} />
               </p>
-              <h3 className="mt-3 font-semibold">{l.name}</h3>
-              <p className="text-muted">{l.level}</p>
+              <div className="sm:w-52">
+                <h3 className="font-semibold">{l.name}</h3>
+                <p className="text-muted">{l.level}</p>
+              </div>
             </li>
           ))}
         </ul>
-        <p className="mt-3 text-[0.875rem] text-muted">Language models read text in small pieces called tokens. The blocks show how these greetings might be split.</p>
       </Part>
 
       <Part title="A series I love">
@@ -78,4 +75,20 @@ export default function AboutPage() {
       </Part>
     </Page>
   );
+}
+
+/** Vietnamese tone marks in kumquat, as in the name: the marked letter in colour, the plain one laid over it. */
+function Greeting({ text }: { text: string }) {
+  return [...text].map((letter, i) => {
+    const plain = letter.normalize("NFD").replace(/[\u0300-\u036f]/g, "").normalize("NFC");
+    if (plain === letter) return letter;
+    return (
+      <span key={i} className="inline-grid">
+        <span className="col-start-1 row-start-1 text-accent">{letter}</span>
+        <span aria-hidden="true" className="col-start-1 row-start-1">
+          {plain}
+        </span>
+      </span>
+    );
+  });
 }

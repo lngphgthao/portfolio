@@ -13,6 +13,7 @@
   --panel: #f5f7f9;
   --raised: #edf0f3;
   --rule: #d5dbe2;
+  --tint: #eaeff4;
   --edge: #7d8792;
   --ink: #0d1117;
   --muted: #4b5563;
@@ -32,6 +33,7 @@
   --panel: #11161d;
   --raised: #19202a;
   --rule: #263040;
+  --tint: #131a24;
   --edge: #66748a;
   --ink: #e6ebf2;
   --muted: #98a5b8;
@@ -136,11 +138,11 @@ body {
     font-weight: 600;
     cursor: pointer;
     transition:
-      border-color 200ms,
+      background-color 200ms,
       transform 200ms var(--glide);
   }
   .button:hover {
-    border-color: var(--muted);
+    background: var(--rule);
   }
   .button:active {
     transform: translateY(1px);
@@ -151,7 +153,7 @@ body {
     color: var(--accent-ink);
   }
   .button-primary:hover {
-    border-color: var(--ink);
+    background: color-mix(in oklab, var(--accent) 88%, var(--ink));
   }
   .field {
     width: 100%;
@@ -163,6 +165,51 @@ body {
   }
   .field:hover {
     border-color: var(--ink);
+  }
+}
+
+/* Each main part starts with a full-width line and a tint that fades out below it. */
+.page {
+  overflow-x: clip;
+}
+.band {
+  position: relative;
+  isolation: isolate;
+}
+.band::before {
+  content: "";
+  position: absolute;
+  inset: 0 -100vw;
+  z-index: -1;
+  border-top: 1px solid var(--rule);
+  background: linear-gradient(var(--tint), transparent min(44rem, 100%));
+  pointer-events: none;
+}
+
+/* What is current lights up: see Wash.tsx for the pixels. Quiet text gets darker or lighter to stay readable on them. */
+.lit,
+.spotlight[data-current="true"] {
+  --muted: color-mix(in oklab, var(--ink) 93%, var(--page));
+}
+/* Orange words would sink into the orange. Unlayered on purpose, so it wins over the utilities. */
+.spotlight[data-current="true"] .award,
+.lit h3 button:hover {
+  color: var(--ink);
+}
+.spotlight {
+  position: relative;
+  isolation: isolate;
+}
+.spotlight-show {
+  transition: transform 600ms var(--glide);
+}
+.spotlight[data-current="false"] .spotlight-show {
+  transform: scale(0.94);
+}
+@media (prefers-reduced-motion: reduce) {
+  .spotlight-show {
+    transform: none !important;
+    transition: none;
   }
 }
 
@@ -230,15 +277,17 @@ html[data-intro="first"] #top code {
   .reveal {
     animation: reveal 500ms var(--glide) backwards;
   }
-  .token {
-    animation: token 500ms var(--glide) backwards;
-  }
   @supports (animation-timeline: view()) {
     .fill {
       animation: fill linear backwards;
       animation-timeline: view();
       animation-range: entry 0% cover 18%;
       transform-origin: left;
+    }
+    .greeting {
+      animation: reveal linear backwards;
+      animation-timeline: view();
+      animation-range: entry 20% cover 28%;
     }
     /* Screenshots lie back, then stand up as you reach them. */
     .stand {
@@ -279,14 +328,6 @@ html[data-intro="first"] #top code {
 @keyframes reveal {
   from {
     clip-path: inset(0 100% 0 0);
-  }
-}
-/* Tokens start joined up, then split apart. */
-@keyframes token {
-  from {
-    background: transparent;
-    color: var(--ink);
-    padding-inline: 0;
   }
 }
 @keyframes type {

@@ -13,7 +13,7 @@ export default async function Home() {
   const stats = await getGithubStats(profile.github);
 
   return (
-    <Page wide>
+    <Page home>
       <Intro />
       <Projects stats={stats} />
       <Skills />

@@ -2,9 +2,9 @@ import { Contributions } from "@/components/Contributions";
 import { profile } from "@/content/profile";
 import { getContributions } from "@/lib/github";
 
-/** Signs off with a year of work on GitHub. If GitHub can't be read, only the last line shows. */
-export async function Footer() {
-  const year = await getContributions(profile.github);
+/** `chart` adds a year of work on GitHub. If GitHub can't be read, only the last line shows. */
+export async function Footer({ chart }: { chart?: boolean }) {
+  const year = chart && (await getContributions(profile.github));
   const label = year && `${year.total.toLocaleString("en")} contributions on GitHub in the last year`;
   return (
     <footer className="mt-24 pb-10 text-[0.9375rem] text-muted">

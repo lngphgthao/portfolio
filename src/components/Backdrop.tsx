@@ -16,10 +16,10 @@ export function Backdrop() {
 const GLYPH = { w: 1.39, h: 0.94 };
 const EM = 24;
 const REST = { w: EM * GLYPH.w, h: EM * GLYPH.h };
-/** The same distance on every side of whatever is framed: 3px of air, then the 2px bracket. */
-const PAD = 5;
+/** The same distance on every side of whatever is framed: 6px of air, then the 2px bracket. */
+const PAD = 8;
 /** One height for icons and for words up to body size. */
-const LINE = 28;
+const LINE = 32;
 
 /**
  * The brackets of a cell count, with the mouse where the number would be. Over a link or button they open up and frame it.

@@ -14,11 +14,10 @@ export const uniLife: { title: string; when?: string; text: string }[] = [
   { title: "Tempo Run", when: "2023", text: "I took part in this event from UIT's AI club. The theme was signboard detection." },
 ];
 
-/** `pieces` shows how a tokenizer might split each greeting. Split by hand. */
 export const languages = [
-  { name: "Vietnamese", level: "Native", lang: "vi", pieces: ["Xin", " chào"] },
-  { name: "English", level: "IELTS 7.5", lang: "en", pieces: ["Hello"] },
-  { name: "Korean", level: "Beginner, learning now", lang: "ko", pieces: ["안녕", "하세요"] },
+  { name: "Vietnamese", level: "Native", lang: "vi", greeting: "Xin chào" },
+  { name: "English", level: "IELTS 7.5", lang: "en", greeting: "Hello" },
+  { name: "Korean", level: "Beginner, learning now", lang: "ko", greeting: "안녕하세요" },
 ];
 
 export const favouriteSeries = { title: "To All the Boys I've Loved Before", author: "Jenny Han", text: "All three parts, both the books and the films." };

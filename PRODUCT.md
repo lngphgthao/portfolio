@@ -55,9 +55,10 @@ The December 2026 redesign keeps the notebook concept at the user's request: eac
 - **Vietnamese legal fine-tuning:** team course project comparing LoRA, LoRA+ and PiSSA; no meaningful difference between them. Its repository contains no DoRA results. Source: https://github.com/TuTTC/LoRA-vs-PiSSA-LegalSLM
 - **Telesales agent results** (synthetic scenarios, one run per version, automatic scoring): tasks completed 26/32 without memory and 32/32 with it; context carried over 0/104 and 97/104; redundant questions 17/26 and 2/11; policy search Recall@5 54/59. Sources: `docs/reports/eval-report.md` and `rag-report.md` in the agent repository.
 - **Nature Explorer:** Three.js course game, team of four. Thao built the graphics core, as its README records. Source: https://github.com/lngphgthao/cs105-computer-graphic
-- **CV:** `public/cv.pdf`. It is the source for the GPA (8.82/10), graduation date (January 2027), certificates and UIT Data Science 2025.
+- **CV:** `public/cv.pdf`. It is the source for the GPA (8.82/10), certificates and UIT Data Science 2025.
 - **Certificate dates:** from Thao's own files: Google AI Professional Certificate, 28 Jun 2026; Google Agile Essentials, 27 Sep 2025. For Google Data Analysis with Python only three course certificates were found (2 to 4 Jul 2026), so the site shows the year from the CV.
-- **UIT Global Scholarship** and **IELTS 7.5**.
+- **UIT Global Scholarship** (August 2025) for **IELTS 7.5**, and **Outstanding Class Leader** for 2024–2025 (December 2025). Dates from Thao, 25 Dec 2026.
+- **Graduation:** March 2027, expected, from Thao on 25 Dec 2026. The CV still says January 2027.
 - Live public GitHub data.
 
 - **Course projects on Studies:** facts and figures come from the teams' own reports for CS221, CS229, CS231 and CS419 (in Thao's uni folder, not in this repository). Thao's own part is recorded only for CS229.

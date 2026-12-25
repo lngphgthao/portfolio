@@ -7,10 +7,10 @@ export const navItems: { id: string; label: string }[] = [
 
 export const ui = {
   intro: {
-    cta: "Get in touch",
-    cv: "Download CV",
+    cta: "See my projects",
   },
   contact: {
+    cv: "Download CV",
     intro: "I'm looking for AI/ML internships and roles. Drop a message and I'll reply within 24 hours.",
     name: "Name",
     email: "Email",
@@ -18,7 +18,7 @@ export const ui = {
     send: "Send message",
     sending: "Sending…",
     ok: "Message sent. I'll reply by email within 24 hours.",
-    fail: "The message wasn't sent. Try again in a few minutes, or email me at the address above.",
+    fail: "The message wasn't sent. Try again in a few minutes, or use the email button above.",
   },
   side: {
     label: "Side menu",

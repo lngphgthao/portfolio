@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "@/components/Icon";
 import { Section } from "@/components/Section";
+import { Wash } from "@/components/Wash";
 import { certificates } from "@/content/profile";
 import { groups } from "@/content/space";
 import { createScene } from "@/lib/space-scene";
@@ -43,8 +44,8 @@ export function Skills() {
         </div>
         <ul>
           {groups.map((g, i) => (
-            <li key={g.area} className={`relative border-t border-rule py-4 pl-5 first:border-0 ${picked === i ? "text-ink" : "text-muted"}`}>
-              <span aria-hidden="true" className={`absolute top-4 bottom-4 left-0 w-0.5 bg-accent transition-transform duration-300 ease-(--glide) ${picked === i ? "" : "scale-y-0"}`} />
+            <li key={g.area} className={`relative isolate border-t border-rule py-4 pr-4 pl-5 transition-colors first:border-0 ${picked === i ? "lit text-ink" : "text-muted"}`}>
+              <Wash on={picked === i} />
               <h3>
                 <button
                   type="button"
@@ -59,7 +60,7 @@ export function Skills() {
               {g.proof && (
                 <p className="text-[0.9375rem] text-muted">
                   Used in{" "}
-                  <a href={`#${g.proof.slug}`} className="text-link relative z-10 inline-block py-1">
+                  <a href={`#${g.proof.slug}`} className="text-link relative z-10 mx-1.5 inline-block py-1">
                     {g.proof.name}
                   </a>
                 </p>

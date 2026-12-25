@@ -1,3 +1,6 @@
+import { FILL, paintedBox, readPixels } from "@/lib/pixels";
+import { namePixels as grid } from "@/content/name-pixels";
+
 /** Timings in ms. Forming starts once the code is typed and the display font is ready. */
 const TYPED = 700;
 const FORM = { length: 1250, stagger: 550 };
@@ -15,9 +18,9 @@ const out = (t: number) => 1 - Math.pow(1 - t, 3);
 
 /**
  * The opening: a turning cloud of points settles into the name, the way a diffusion model works from noise to a picture.
- * The accent marks land last. Points end exactly where the page draws its own letters, so the two can swap unseen.
+ * The accent marks land last. Points end exactly on the pixels of the page's own name, so the two can swap unseen.
  */
-export function playOpening({ canvas, name, typed, onStep, onEnd }: { canvas: HTMLCanvasElement; name: HTMLElement; typed: boolean; onStep: (step: number) => void; onEnd: () => void }) {
+export function playOpening({ canvas, name, typed, onStep, onEnd }: { canvas: HTMLCanvasElement; name: SVGSVGElement; typed: boolean; onStep: (step: number) => void; onEnd: () => void }) {
   const ctx = canvas.getContext("2d")!;
   const css = getComputedStyle(document.documentElement);
   const ink = css.getPropertyValue("--ink").trim();
@@ -40,7 +43,7 @@ export function playOpening({ canvas, name, typed, onStep, onEnd }: { canvas: HT
 
   document.fonts.ready.then(() => {
     if (over) return;
-    [targets, dot] = sample(name);
+    [targets, dot] = place(name);
   });
 
   function draw(now: number) {
@@ -112,48 +115,14 @@ function makeCloud() {
   });
 }
 
-/** Reads the name off the page letter by letter and picks points inside its shapes. Returns them with the size of one point. */
-function sample(name: HTMLElement): [Target[], number] {
-  const box = name.getBoundingClientRect();
-  const pad = 20;
-  const w = Math.ceil(box.width + pad * 2);
-  const h = Math.ceil(box.height + pad * 2);
-  const style = getComputedStyle(name);
-  const read = (paint: (ctx: CanvasRenderingContext2D) => void) => {
-    const layer = document.createElement("canvas");
-    layer.width = w;
-    layer.height = h;
-    const ctx = layer.getContext("2d", { willReadFrequently: true })!;
-    ctx.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
-    ctx.letterSpacing = style.letterSpacing === "normal" ? "0px" : style.letterSpacing;
-    paint(ctx);
-    return ctx.getImageData(0, 0, w, h).data;
-  };
-  const letters = (key: "full" | "base") =>
-    read((ctx) => {
-      const { fontBoundingBoxAscent: up, fontBoundingBoxDescent: down } = ctx.measureText("x");
-      for (const el of name.querySelectorAll<HTMLElement>("[data-full]")) {
-        const r = el.getBoundingClientRect();
-        ctx.fillText(el.dataset[key]!, r.left - box.left + pad, r.top - box.top + pad + r.height / 2 + (up - down) / 2);
-      }
-    });
-  const full = letters("full");
-  const base = letters("base");
-
-  let area = 0;
-  for (let i = 3; i < full.length; i += 4) if (full[i] > 127) area++;
-  const size = Math.max(1, Math.sqrt(area / COUNT));
-  const found: Target[] = [];
-  for (let y = 0; y < h; y += size) {
-    for (let x = 0; x < w; x += size) {
-      const at = (Math.floor(y) * w + Math.floor(x)) * 4 + 3;
-      if (full[at] > 127) found.push({ x: x + box.left - pad, y: y + box.top - pad, order: x / w, mark: base[at] < 90 });
-    }
-  }
-  if (!found.length) return [[], size];
+/** Where each pixel of the name sits on the page, in random order, and how wide one is. */
+function place(name: SVGSVGElement): [Target[], number] {
+  const box = paintedBox(name);
+  const size = box.width / grid.columns;
+  const found = readPixels().map((p) => ({ x: box.left + p.x * size, y: box.top + p.y * size, order: p.x / grid.columns, mark: p.mark }));
   for (let i = found.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
     [found[i], found[j]] = [found[j], found[i]];
   }
-  return [Array.from({ length: COUNT }, (_, i) => found[i % found.length]), size];
+  return [Array.from({ length: COUNT }, (_, i) => found[i % found.length]), size * FILL];
 }

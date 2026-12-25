@@ -3,10 +3,10 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { iconButton, ThemeSwitch } from "@/components/Controls";
-import { Icon, type IconName } from "@/components/Icon";
+import { Icon } from "@/components/Icon";
 import { KernelLight, useKernel } from "@/components/Kernel";
 import { Logo } from "@/components/Logo";
-import { profile } from "@/content/profile";
+import { Socials } from "@/components/Socials";
 import { about, allPages, home, notes, notesIndex, projectPages, studies } from "@/content/site";
 import { navItems, ui } from "@/lib/ui";
 
@@ -129,33 +129,6 @@ export function SideNav() {
         </div>
       </dialog>
     </>
-  );
-}
-
-const socials: { href: string; label: string; icon: IconName }[] = [
-  { href: `https://github.com/${profile.github}`, label: "GitHub", icon: "github" },
-  { href: profile.linkedin, label: "LinkedIn", icon: "linkedin" },
-  { href: `mailto:${profile.email}`, label: "Email", icon: "contact" },
-];
-
-function Socials() {
-  return (
-    <ul className="-ml-3 flex">
-      {socials.map((s) => (
-        <li key={s.label}>
-          <a
-            href={s.href}
-            target={s.href.startsWith("http") ? "_blank" : undefined}
-            rel="noreferrer"
-            title={s.label}
-            aria-label={s.label}
-            className={iconButton}
-          >
-            <Icon name={s.icon} />
-          </a>
-        </li>
-      ))}
-    </ul>
   );
 }
 

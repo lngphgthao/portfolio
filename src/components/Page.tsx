@@ -2,13 +2,13 @@ import { Cell } from "@/components/Cell";
 import { Footer } from "@/components/Footer";
 import { NotebookBar } from "@/components/Kernel";
 
-/** The left margin holds the In and Out counts. `wide` opens the page up on large screens. */
-export function Page({ wide, children }: { wide?: boolean; children: React.ReactNode }) {
+/** The left margin holds the In and Out counts. `home` is the portfolio itself: wider on large screens, with a year of GitHub at the end. */
+export function Page({ home, children }: { home?: boolean; children: React.ReactNode }) {
   return (
-    <div className={`mx-auto max-w-[47rem] px-5 sm:px-8 lg:pr-12 lg:pl-26 ${wide ? "lg:max-w-[76rem]" : "lg:max-w-[56.5rem]"}`}>
+    <div className={`mx-auto max-w-[47rem] px-5 sm:px-8 lg:pr-12 lg:pl-26 ${home ? "lg:max-w-[76rem]" : "lg:max-w-[56.5rem]"}`}>
       <NotebookBar />
       <main id="content">{children}</main>
-      <Footer />
+      <Footer chart={home} />
     </div>
   );
 }

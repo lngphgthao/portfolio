@@ -3,6 +3,7 @@ import Link from "next/link";
 import { OutLink } from "@/components/OutLink";
 import { Bars, ResultsTable } from "@/components/Results";
 import { Section, Tags } from "@/components/Section";
+import { Spotlight } from "@/components/Spotlight";
 import { agentProject as agent, building, legalScores, profile, projects, type Project } from "@/content/profile";
 import { hasPage } from "@/content/site";
 import type { GithubStats } from "@/lib/github";
@@ -37,7 +38,7 @@ export function Projects({ stats }: { stats: GithubStats | null }) {
         </Row>
       ))}
 
-      <div className="border-t border-rule pt-12">
+      <div className="mt-6 border-t border-rule pt-12">
         <h3 className="font-serif text-[1.75rem] leading-tight tracking-[-0.02em]">Building now</h3>
         <ul className="mt-5 grid gap-x-12 gap-y-5 sm:grid-cols-2">
           {building.map((b) => (
@@ -57,13 +58,13 @@ type RowProps = Pick<Project, "slug" | "name" | "summary" | "tags" | "badge" | "
 
 function Row({ slug, name, meta, badge, summary, part, tags, link, linkLabel, repo, lead, children }: RowProps) {
   return (
-    <article id={slug} aria-labelledby={`${slug}-title`} className="grid scroll-mt-16 gap-x-14 gap-y-8 border-t border-rule py-14 first:border-0 first:pt-4 lg:scroll-mt-0 xl:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] xl:items-center xl:py-20">
+    <Spotlight id={slug} aria-labelledby={`${slug}-title`} className="grid scroll-mt-16 gap-x-14 gap-y-8 py-14 lg:scroll-mt-0 lg:first:mt-6 xl:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] xl:items-center xl:py-18">
       <div>
         <h3 id={`${slug}-title`} className="font-serif text-[2.125rem] leading-[1.12] tracking-[-0.02em] text-balance">
           {name}
         </h3>
         <p className="mt-2 text-[0.9375rem] text-muted">{meta}</p>
-        {badge && <p className="mt-1 text-[0.9375rem] font-semibold text-accent">{badge}</p>}
+        {badge && <p className="award mt-1 text-[0.9375rem] font-semibold text-accent">{badge}</p>}
         <p className="mt-5 max-w-[34rem] text-lg leading-normal">{summary}</p>
         {part && <p className="mt-3 max-w-[34rem] text-muted">{part}</p>}
         <div className="mt-5">
@@ -80,15 +81,15 @@ function Row({ slug, name, meta, badge, summary, part, tags, link, linkLabel, re
           {repo && <OutLink href={repo} label="Source" of={name} />}
         </p>
       </div>
-      <div>{children}</div>
-    </article>
+      <div className="spotlight-show">{children}</div>
+    </Spotlight>
   );
 }
 
 function GithubLine({ stats }: { stats: GithubStats | null }) {
   const langs = stats?.languages.slice(0, 3) ?? [];
   const link = (
-    <a href={`https://github.com/${profile.github}`} target="_blank" rel="noreferrer" className="text-link inline-block py-2 text-ink">
+    <a href={`https://github.com/${profile.github}`} target="_blank" rel="noreferrer" className="text-link mx-1.5 inline-block py-2 text-ink">
       GitHub
     </a>
   );

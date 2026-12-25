@@ -24,7 +24,7 @@ export default function StudiesPage() {
   return (
     <Page>
       <PageHeader code="thao.studies()" title="Studies" lead="Computer Science at UIT, VNU-HCM, with most of my electives in language, vision and learning.">
-        <p className="mt-3 text-muted">Sep 2023 to Jan 2027, GPA 8.82 / 10</p>
+        <p className="mt-3 text-muted">Sep 2023 to March 2027 (expected), GPA 8.82 / 10</p>
       </PageHeader>
 
       <Section id="coursework" n={2} code="studies.projects" title="What I built in class">

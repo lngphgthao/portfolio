@@ -10,7 +10,7 @@ import { profile } from "@/content/profile";
 
 /** Only who Thao is. The work has its own parts further down. */
 export function Intro() {
-  const name = useRef<HTMLDivElement>(null);
+  const name = useRef<SVGSVGElement>(null);
   /** 0 means no opening; 1 is the first visit; more are replays from the run button. */
   const [run, setRun] = useState(0);
 
@@ -28,35 +28,39 @@ export function Intro() {
   const done = useCallback(() => setRun((r) => (r ? -r : 0)), []);
 
   return (
-    <header id="top" className="flex min-h-[calc(100svh-3.75rem)] flex-col justify-between gap-10 pt-6 pb-10 lg:min-h-[calc(100svh-3.5rem)] lg:pt-4">
+    <header id="top" className="flex min-h-[calc(100svh-3.75rem)] flex-col pt-6 pb-10 lg:min-h-[calc(100svh-3.5rem)] lg:pt-4">
       <Cell n={1} code="thao.introduce()" name="introduction" onRun={replay}>
-        <Name ref={name} className="name mt-6 -ml-[0.04em] text-[min(14.4vw,15.3svh)] leading-[1.04] font-light tracking-[-0.03em] lg:text-[min(9.45vw,16.2svh,8.55rem)]" />
-        <div className="waits mt-8 grid gap-x-14 gap-y-6 xl:grid-cols-[minmax(0,6fr)_minmax(0,5fr)]">
-          <p className="max-w-[32rem] font-serif text-[clamp(1.35rem,2.16vw,1.9rem)] leading-[1.25] text-balance">{profile.pitch}</p>
+        <Name ref={name} className="name mt-6 text-[min(14.4vw,15.3svh)] lg:text-[min(8.5vw,14.6svh,7.7rem)]" />
+        <div className="waits mt-[clamp(2rem,6.5svh,4.5rem)] grid gap-x-14 gap-y-10 xl:grid-cols-[minmax(0,6fr)_minmax(0,5fr)]">
           <div>
-            <p className="max-w-[32rem] text-muted">{profile.about}</p>
-            <div className="mt-5 flex flex-wrap items-center gap-3">
-              <a href="#contact" className="button button-primary">
-                {ui.intro.cta}
-              </a>
-              <a href={profile.cv} target="_blank" rel="noreferrer" className="button">
-                <Icon name="download" className="h-5 w-5 max-sm:hidden" />
-                {ui.intro.cv}
-              </a>
-            </div>
+            <p className="max-w-[32rem] font-serif text-[clamp(1.35rem,2.16vw,1.9rem)] leading-[1.25] lg:text-[clamp(1.215rem,1.944vw,1.71rem)]">
+              <span className="block text-balance">{profile.pitch}</span> {profile.goal}
+            </p>
+            <a href="#projects" className="group mt-5 inline-flex min-h-11 items-center gap-2 font-semibold transition-colors hover:text-accent">
+              {ui.intro.cta}
+              <Icon name="down" className="h-5 w-5 text-accent transition-transform duration-300 ease-(--glide) group-hover:translate-y-0.5" />
+            </a>
+          </div>
+          <div>
+            <p className="font-serif text-[1.5rem] leading-tight tracking-[-0.01em]">{profile.degree.major}</p>
+            <p className="mt-1.5">{profile.degree.school}</p>
+            <p className="font-mono text-[0.875rem] leading-7 text-muted">{profile.degree.years}</p>
+            <dl className="mt-5 flex flex-wrap gap-x-10 gap-y-4 border-t border-rule pt-4">
+              {profile.facts.map((f) => (
+                <div key={f.label}>
+                  <dt className="text-[0.875rem] text-muted">{f.label}</dt>
+                  {f.value.map((part) => (
+                    <dd key={part} className="leading-snug font-semibold whitespace-nowrap">
+                      {part}
+                    </dd>
+                  ))}
+                </div>
+              ))}
+            </dl>
           </div>
           {profile.photo && <Image src={profile.photo} alt={`Portrait of ${profile.name}`} width={176} height={176} className="h-22 w-22 rounded-[10px] object-cover" />}
         </div>
       </Cell>
-
-      <dl className="waits grid grid-cols-2 gap-x-6 gap-y-4 border-t border-rule pt-5 sm:grid-cols-4">
-        {profile.facts.map((f) => (
-          <div key={f.label}>
-            <dt className="text-[0.875rem] text-muted">{f.label}</dt>
-            <dd className="font-semibold">{f.value}</dd>
-          </div>
-        ))}
-      </dl>
 
       {run > 0 && <Opening key={run} name={name} typed={run > 1} onDone={done} />}
     </header>
@@ -64,7 +68,7 @@ export function Intro() {
 }
 
 /** Covers the page while the name forms. A key, a click, a scroll or the button ends it early. */
-function Opening({ name, typed, onDone }: { name: React.RefObject<HTMLDivElement | null>; typed: boolean; onDone: () => void }) {
+function Opening({ name, typed, onDone }: { name: React.RefObject<SVGSVGElement | null>; typed: boolean; onDone: () => void }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const [step, setStep] = useState(0);
   const [leaving, setLeaving] = useState(false);

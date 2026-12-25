@@ -11,13 +11,13 @@ export const profile = {
   // Add a square photo to public/ and set its path here, for example "/photo.jpg".
   photo: "",
   pitch: "I build AI systems that run end to end, from data to deployment.",
-  about: "I'm a final-year Computer Science student at the University of Information Technology (UIT, VNU-HCM), looking for an AI/ML internship.",
+  goal: "I'm looking for an AI/ML internship.",
   proof: "My team's telesales agent, Vectoriis, completed 32 of 32 test tasks with memory and 26 of 32 without it.",
+  degree: { major: "Computer Science", school: "University of Information Technology, VNUHCMC", years: "2023–2027" },
   facts: [
-    { label: "GPA", value: "8.82 / 10" },
-    { label: "Graduating", value: "January 2027" },
-    { label: "Focus", value: "NLP, LLM agents" },
-    { label: "English", value: "IELTS 7.5" },
+    { label: "GPA", value: ["8.82 / 10"] },
+    { label: "Focus", value: ["NLP", "LLM agents"] },
+    { label: "Languages", value: ["Vietnamese", "English (IELTS 7.5)"] },
   ],
 };
 
@@ -172,36 +172,55 @@ export const legalScores = [
   { method: "PiSSA", score: 3.05 },
 ];
 
-export type JourneyItem = { time: string; title: string; place: string; detail: string };
+export type JourneyItem = { time: string; title: string; place: string; detail?: string };
 
 export const journey: JourneyItem[] = [
   {
-    time: "2026",
-    title: "Sudo Code 2026",
+    time: "Aug 2026 - Dec 2026",
+    title: "SUDO CODE 2026",
     place: "Women Techmakers HCMC",
     detail: "Built Vectoriis in a team of three with a mentor.",
   },
   {
-    time: "2025",
-    title: "NAB WeCamp Batch 9",
-    place: "NAB Vietnam",
+    time: "Dec 2025 - Mar 2026",
+    title: "NAB WeCamp - Batch 9",
+    place: "NAB Innovation Center Vietnam",
     detail: "Training program. Our Tet Planner project won Best Capstone Project.",
   },
   {
-    time: "2025",
-    title: "UIT Data Science 2025",
-    place: "Competition",
-    detail: "Took part with a team.",
+    time: "Dec 2025",
+    title: "Outstanding Class Leader",
+    place: "UIT Leader Club",
+    detail: "For the 2024–2025 academic year.",
   },
   {
-    time: "Sep 2023 – Jan 2027",
-    title: "B.Sc. Computer Science",
-    place: "UIT, VNU-HCM",
-    detail: "Class leader since 2023, named an Outstanding Class Leader in 2025. UIT Global Scholarship, awarded for a high IELTS score. Coursework includes NLP, computer vision, information retrieval and deep learning.",
+    time: "Sep 2025",
+    title: "UIT Data Science Challenge 2025",
+    place: "Faculty of Information Science and Engineering, UIT, VNUHCMC",
+    detail: "Took part in Section B: LLM Hallucination Detection.",
+  },
+  {
+    time: "Aug 2025",
+    title: "UIT Global Scholarship",
+    place: "University of Information Technology, VNUHCMC",
+    detail: "Awarded for an IELTS score of 7.5.",
+  },
+  {
+    time: "Sep 2023",
+    title: "Started B.Sc. Computer Science",
+    place: "University of Information Technology, VNUHCMC",
+    detail: "Class leader of KHMT2023.4.",
   },
 ];
 
+/** Still to come, so it sits above today. */
+export const ahead: JourneyItem = {
+  time: "Mar 2027",
+  title: "Expected graduation",
+  place: "University of Information Technology, VNUHCMC",
+};
+
 export const now = {
-  doing: "Looking for an AI/ML internship",
-  reading: { title: "Designing Machine Learning Systems", author: "Chip Huyen" },
+  doing: "Undergraduate thesis",
+  // reading: { title: "Designing Machine Learning Systems", author: "Chip Huyen" },
 };
