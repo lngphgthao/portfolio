@@ -22,7 +22,3 @@ export function Section({ id, n, code, title, lead, major, children }: { id: str
     </section>
   );
 }
-
-export function Tags({ items }: { items: string[] }) {
-  return <p className="font-mono text-[0.8125rem] leading-relaxed text-muted">{items.join(", ")}</p>;
-}

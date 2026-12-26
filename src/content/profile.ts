@@ -8,20 +8,19 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/lngphthao",
   cv: "/cv.pdf",
   location: "Ho Chi Minh City",
-  // Add a square photo to public/ and set its path here, for example "/photo.jpg".
-  photo: "",
-  pitch: "I build AI systems that run end to end, from data to deployment.",
-  goal: "I'm looking for an AI/ML internship.",
+  photo: "/profile.jpg",
+  pitch: "Interested in building end-to-end AI systems, from data to deployment.",
+  goal: "",
   proof: "My team's telesales agent, Vectoriis, completed 32 of 32 test tasks with memory and 26 of 32 without it.",
   degree: { major: "Computer Science", school: "University of Information Technology, VNUHCMC", years: "2023–2027" },
+  /** `note` is a smaller, quieter line under the value, such as the GPA on a 4-point scale. */
   facts: [
     { label: "GPA", value: ["8.82 / 10"] },
     { label: "Focus", value: ["NLP", "LLM agents"] },
-    { label: "Languages", value: ["Vietnamese", "English (IELTS 7.5)"] },
-  ],
+    { label: "Languages", value: ["Vietnamese", "English"] },
+  ] as { label: string; value: string[]; note?: string }[],
 };
 
-/** Skills grouped by use. `proof` is the slug of the project that shows them. */
 export const skills: { area: string; items: string[]; proof?: { slug: string; name: string } }[] = [
   { area: "LLM agents", items: ["LangGraph", "MCP", "Hybrid RAG", "Qdrant", "Langfuse"], proof: { slug: "vectoriis", name: "Vectoriis" } },
   { area: "Model training", items: ["PyTorch", "Hugging Face", "Unsloth", "Quantization"], proof: { slug: "legal-slm", name: "Fine-tuning for Vietnamese law" } },
@@ -30,19 +29,19 @@ export const skills: { area: string; items: string[]; proof?: { slug: string; na
   { area: "Everyday tools", items: ["Python", "SQL", "scikit-learn", "Pandas", "Git", "Linux"] },
 ];
 
-/** Dates are on the certificates. Skills come from the certificate text and Google's course pages. */
 export const certificates = [
-  { name: "Google AI Professional Certificate", skills: "Prompting, research and data analysis with AI, app building, responsible AI", when: "Jun 2026" },
-  { name: "Google Data Analysis with Python", skills: "Python, data structures, NumPy, Pandas", when: "2026" },
-  { name: "Google Agile Essentials", skills: "Scrum, Kanban, sprint planning, backlogs, user stories", when: "Sep 2025" },
+  { name: "Google AI", skills: "AI applications in work and daily life.", when: "2026" },
+  { name: "Google Agile Essentials", skills: "Agile methodology, Scrum, Kanban, sprint planning, product backlogs, user stories", when: "2025" },
+  { name: "Google UX Design", skills: "User research, wireframing, prototyping, usability testing", when: "2025" },
+  { name: "Google IT Automation with Python", skills: "Automate tasks with Python scripts; use Git, GitHub for version control; and manage IT resources at scale", when: "2025" },
 ];
 
 export type Project = {
   slug: string;
   name: string;
+  program: string;
   year: string;
   summary: string;
-  credit: string;
   tags: string[];
   badge?: string;
   linkLabel?: string;
@@ -51,15 +50,11 @@ export type Project = {
   repo?: string;
 };
 
-/**
- * Lead project. Figures come from the repository's docs/reports/eval-report.md
- * (27 Nov 2026) and rag-report.md (28 Nov 2026). The example is transcript
- * DS-C001 from its synthetic dataset, translated; the customer is not real.
- */
 export const agentProject = {
   slug: "vectoriis",
   name: "Vectoriis",
-  context: "Sudo Code 2026, working competition demo",
+  program: "SUDO CODE 2026",
+  year: "2026",
   summary: "A Vietnamese telesales agent that remembers each customer, so nobody has to explain themselves twice.",
   contribution: "I worked on the synthetic dataset, the agent graph, and the app and its deployment, in a team of three with a mentor.",
   tags: ["Python", "LangGraph", "MCP", "FastAPI", "Qdrant", "PostgreSQL", "Next.js", "Docker"],
@@ -128,7 +123,7 @@ export const projects: Project[] = [
     slug: "legal-slm",
     name: "Fine-tuning for Vietnamese law",
     year: "2026",
-    credit: "Team course project",
+    program: "Deep Learning",
     summary: "We compared three ways to fine-tune a 4B-parameter legal model on limited hardware. An AI judge scored 144 test answers out of 5: too close to name a winner.",
     tags: ["PyTorch", "Hugging Face", "Unsloth", "Quantization"],
     repo: "https://github.com/TuTTC/LoRA-vs-PiSSA-LegalSLM",
@@ -137,8 +132,8 @@ export const projects: Project[] = [
     slug: "tet-planner",
     name: "Tet Planner",
     year: "2025",
-    credit: "Team capstone project",
-    badge: "Best Capstone, NAB WeCamp 9",
+    program: "NAB WeCamp 9",
+    badge: "Best Capstone Project",
     summary: "An app for planning Lunar New Year: budget, to-dos and visit schedules in one place.",
     tags: ["React", "TypeScript", "Zustand"],
     image: { src: "/projects/tet-planner.webp", alt: "Tet Planner home page with the headline Plan your Tet with absolute ease", height: 590 },
@@ -149,7 +144,7 @@ export const projects: Project[] = [
     slug: "nature-explorer",
     name: "Nature Explorer",
     year: "2026",
-    credit: "Team course project",
+    program: "Computer Graphics",
     summary: "A 3D browser game where a rabbit detective searches a forest for five treasures. In a team of four, I built the graphics core: camera, lighting, renderer and render loop.",
     tags: ["Three.js", "JavaScript"],
     image: { src: "/projects/nature-explorer.webp", alt: "Nature Explorer title screen with the game logo over a forest", height: 720 },
@@ -176,28 +171,16 @@ export type JourneyItem = { time: string; title: string; place: string; detail?:
 
 export const journey: JourneyItem[] = [
   {
-    time: "Aug 2026 - Dec 2026",
-    title: "SUDO CODE 2026",
-    place: "Women Techmakers HCMC",
-    detail: "Built Vectoriis in a team of three with a mentor.",
+    time: "Sep 2023",
+    title: "Started B.Sc. Computer Science",
+    place: "University of Information Technology, VNUHCMC",
+    detail: "Class leader of KHMT2023.4.",
   },
   {
-    time: "Dec 2025 - Mar 2026",
-    title: "NAB WeCamp - Batch 9",
-    place: "NAB Innovation Center Vietnam",
-    detail: "Training program. Our Tet Planner project won Best Capstone Project.",
-  },
-  {
-    time: "Dec 2025",
-    title: "Outstanding Class Leader",
-    place: "UIT Leader Club",
-    detail: "For the 2024–2025 academic year.",
-  },
-  {
-    time: "Sep 2025",
-    title: "UIT Data Science Challenge 2025",
-    place: "Faculty of Information Science and Engineering, UIT, VNUHCMC",
-    detail: "Took part in Section B: LLM Hallucination Detection.",
+    time: "Nov 2024",
+    title: "Tempo Run 2024",
+    place: "AI Club, Faculty of Computer Science, UIT, VNUHCMC",
+    detail: "Signboard Detection Challenge.",
   },
   {
     time: "Aug 2025",
@@ -206,14 +189,32 @@ export const journey: JourneyItem[] = [
     detail: "Awarded for an IELTS score of 7.5.",
   },
   {
-    time: "Sep 2023",
-    title: "Started B.Sc. Computer Science",
-    place: "University of Information Technology, VNUHCMC",
-    detail: "Class leader of KHMT2023.4.",
+    time: "Sep 2025",
+    title: "UIT Data Science Challenge 2025",
+    place: "Faculty of Information Science and Engineering, UIT, VNUHCMC",
+    detail: "Took part in Section B: LLM Hallucination Detection.",
+  },
+  {
+    time: "Dec 2025",
+    title: "Outstanding Class Leader",
+    place: "UIT Leader Club",
+    detail: "For the 2024–2025 academic year.",
+  },
+  {
+    time: "Dec 2025 - Mar 2026",
+    title: "WeCamp - Batch 9",
+    place: "NAB Innovation Center Vietnam",
+    detail: "Training program. Our Tet Planner project won Best Capstone Project.",
+  },
+  {
+    time: "Aug 2026 - Dec 2026",
+    title: "SUDO CODE 2026",
+    place: "Women Techmakers HCMC",
+    detail: "Built Vectoriis in a team of three with a mentor.",
   },
 ];
 
-/** Still to come, so it sits above today. */
+/** Still to come, so it sits below today. */
 export const ahead: JourneyItem = {
   time: "Mar 2027",
   title: "Expected graduation",

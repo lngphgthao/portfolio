@@ -1,12 +1,15 @@
 "use client";
-import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Cell } from "@/components/Cell";
 import { Icon } from "@/components/Icon";
 import { Name } from "@/components/Name";
+import { Portrait } from "@/components/Portrait";
 import { ui } from "@/lib/ui";
 import { playOpening, STEPS } from "@/lib/opening";
 import { profile } from "@/content/profile";
+
+/** The portrait beside the name on wide screens is as tall as the name, so both use this size. */
+const nameSize = "text-[min(14.4vw,15.3svh)] lg:text-[min(8.5vw,14.6svh,7.7rem)]";
 
 /** Only who Thao is. The work has its own parts further down. */
 export function Intro() {
@@ -30,7 +33,11 @@ export function Intro() {
   return (
     <header id="top" className="flex min-h-[calc(100svh-3.75rem)] flex-col pt-6 pb-10 lg:min-h-[calc(100svh-3.5rem)] lg:pt-4">
       <Cell n={1} code="thao.introduce()" name="introduction" onRun={replay}>
-        <Name ref={name} className="name mt-6 text-[min(14.4vw,15.3svh)] lg:text-[min(8.5vw,14.6svh,7.7rem)]" />
+        <div className={`mt-6 flex items-start justify-between gap-8 ${nameSize}`}>
+          <Name ref={name} className="name" />
+          {/* On wide screens it stands beside the name, on narrow ones beside the degree. */}
+          {profile.photo && <Portrait className="h-[2em] max-xl:hidden" />}
+        </div>
         <div className="waits mt-[clamp(2rem,6.5svh,4.5rem)] grid gap-x-14 gap-y-10 xl:grid-cols-[minmax(0,6fr)_minmax(0,5fr)]">
           <div>
             <p className="max-w-[32rem] font-serif text-[clamp(1.35rem,2.16vw,1.9rem)] leading-[1.25] lg:text-[clamp(1.215rem,1.944vw,1.71rem)]">
@@ -41,11 +48,13 @@ export function Intro() {
               <Icon name="down" className="h-5 w-5 text-accent transition-transform duration-300 ease-(--glide) group-hover:translate-y-0.5" />
             </a>
           </div>
-          <div>
+          <div className="flex items-start gap-5 sm:gap-8">
+            {profile.photo && <Portrait className="h-21 sm:h-40 xl:hidden" />}
+            <div className="min-w-0 flex-1">
             <p className="font-serif text-[1.5rem] leading-tight tracking-[-0.01em]">{profile.degree.major}</p>
             <p className="mt-1.5">{profile.degree.school}</p>
             <p className="font-mono text-[0.875rem] leading-7 text-muted">{profile.degree.years}</p>
-            <dl className="mt-5 flex flex-wrap gap-x-10 gap-y-4 border-t border-rule pt-4">
+            <dl className="mt-5 flex flex-wrap justify-between gap-x-8 gap-y-4 border-t border-rule pt-4">
               {profile.facts.map((f) => (
                 <div key={f.label}>
                   <dt className="text-[0.875rem] text-muted">{f.label}</dt>
@@ -54,11 +63,12 @@ export function Intro() {
                       {part}
                     </dd>
                   ))}
+                  {f.note && <dd className="text-[0.875rem] leading-snug text-muted">{f.note}</dd>}
                 </div>
               ))}
             </dl>
+            </div>
           </div>
-          {profile.photo && <Image src={profile.photo} alt={`Portrait of ${profile.name}`} width={176} height={176} className="h-22 w-22 rounded-[10px] object-cover" />}
         </div>
       </Cell>
 

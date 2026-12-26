@@ -1,6 +1,5 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { Wash } from "@/components/Wash";
 
 /** An entry that lights up while it crosses the middle of the screen. Without JavaScript it reads as a plain entry. */
 export function Spotlight({ className = "", children, ...props }: React.ComponentProps<"article">) {
@@ -15,8 +14,7 @@ export function Spotlight({ className = "", children, ...props }: React.Componen
   }, []);
 
   return (
-    <article ref={entry} data-current={current} className={`spotlight ${className}`} {...props}>
-      <Wash on={!!current} bleed />
+    <article ref={entry} data-current={current} className={`highlight spotlight ${className}`} {...props}>
       {children}
     </article>
   );

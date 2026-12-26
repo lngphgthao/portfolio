@@ -186,19 +186,26 @@ body {
   pointer-events: none;
 }
 
-/* What is current lights up: see Wash.tsx for the pixels. Quiet text gets darker or lighter to stay readable on them. */
-.lit,
-.spotlight[data-current="true"] {
-  --muted: color-mix(in oklab, var(--ink) 93%, var(--page));
-}
-/* Orange words would sink into the orange. Unlayered on purpose, so it wins over the utilities. */
-.spotlight[data-current="true"] .award,
-.lit h3 button:hover {
-  color: var(--ink);
-}
-.spotlight {
+/* What is current sits on a faint kumquat tint. A project's tint runs across the whole page. */
+.highlight {
   position: relative;
   isolation: isolate;
+}
+.highlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--accent);
+  opacity: 0;
+  transition: opacity 400ms var(--glide);
+  pointer-events: none;
+}
+.spotlight::before {
+  inset-inline: -100vw;
+}
+.highlight[data-current="true"]::before {
+  opacity: 0.08;
 }
 .spotlight-show {
   transition: transform 600ms var(--glide);
@@ -225,6 +232,77 @@ body {
 .star {
   display: none;
 }
+/* The photo in the intro, held by the brackets of the logo. Its height sets everything else. */
+.portrait {
+  --stroke: 2px;
+  --arm: 6px;
+  --gap: 4px;
+  --side: calc(var(--stroke) + var(--arm) + var(--gap));
+  position: relative;
+  flex-shrink: 0;
+  padding-inline: var(--side);
+}
+@media (width >= 40rem) {
+  .portrait {
+    --stroke: 3px;
+    --arm: 11px;
+    --gap: 7px;
+  }
+}
+.portrait-photo {
+  position: relative;
+  height: 100%;
+  aspect-ratio: 1;
+}
+/* As wide as the frame, so moving one by half its width brings its bracket to the middle. */
+.portrait-side {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.portrait-side::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  width: calc(var(--stroke) + var(--arm));
+  border: var(--stroke) solid var(--accent);
+}
+.portrait-left::before {
+  left: 0;
+  border-right: 0;
+}
+.portrait-right::before {
+  right: 0;
+  border-left: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-intro]) .portrait-photo {
+    animation: uncover 1000ms 250ms var(--glide) backwards;
+  }
+  html:not([data-intro]) .portrait-side {
+    animation: open 1000ms 250ms var(--glide) backwards;
+  }
+}
+@keyframes uncover {
+  from {
+    clip-path: inset(0 50%);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes open {
+  from {
+    transform: translateX(var(--shut));
+  }
+}
+.portrait-left {
+  --shut: calc(50% - var(--stroke) - var(--arm));
+}
+.portrait-right {
+  --shut: calc(-50% + var(--stroke) + var(--arm));
+}
+
 .waits,
 .name {
   transition: opacity 900ms var(--glide);

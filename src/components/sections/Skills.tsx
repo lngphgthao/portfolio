@@ -2,7 +2,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "@/components/Icon";
 import { Section } from "@/components/Section";
-import { Wash } from "@/components/Wash";
 import { certificates } from "@/content/profile";
 import { groups } from "@/content/space";
 import { createScene } from "@/lib/space-scene";
@@ -32,7 +31,7 @@ export function Skills() {
     <Section major id="skills" n={3} code="thao.skills.embed(dim=3)" title="Skills" lead="Language models store words as points in space. These are my tools, placed by hand. Drag to look around.">
       <div className="grid gap-x-14 gap-y-8 xl:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] xl:items-center">
         <div className="relative">
-          <canvas ref={canvas} aria-hidden="true" className="block h-[22rem] w-full cursor-grab touch-pan-y select-none active:cursor-grabbing sm:h-[30rem]" />
+          <canvas ref={canvas} aria-hidden="true" className="block h-[22rem] w-full cursor-grab touch-pan-y select-none active:cursor-grabbing font-mono sm:h-[30rem] xl:h-[40rem]" />
           <button
             type="button"
             onClick={() => setMoving(!moving)}
@@ -44,8 +43,7 @@ export function Skills() {
         </div>
         <ul>
           {groups.map((g, i) => (
-            <li key={g.area} className={`relative isolate border-t border-rule py-4 pr-4 pl-5 transition-colors first:border-0 ${picked === i ? "lit text-ink" : "text-muted"}`}>
-              <Wash on={picked === i} />
+            <li key={g.area} data-current={picked === i} className={`highlight border-t border-rule py-4 pr-4 pl-5 transition-colors first:border-0 ${picked === i ? "text-ink" : "text-muted"}`}>
               <h3>
                 <button
                   type="button"
@@ -79,8 +77,8 @@ export function Skills() {
             <th scope="col" className="py-2 pr-4 font-normal">
               What I learned
             </th>
-            <th scope="col" className="w-20 py-2 font-normal sm:w-28">
-              Earned
+            <th scope="col" className="w-20 py-2 text-center font-normal sm:w-28">
+              Year
             </th>
           </tr>
         </thead>
@@ -91,7 +89,7 @@ export function Skills() {
                 {c.name}
               </th>
               <td className="py-4 pr-4 text-muted">{c.skills}</td>
-              <td className="py-4 font-mono text-[0.8125rem]">{c.when}</td>
+              <td className="py-4 text-center font-mono text-[0.8125rem]">{c.when}</td>
             </tr>
           ))}
         </tbody>

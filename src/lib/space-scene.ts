@@ -1,4 +1,5 @@
 import { dust, groups, words } from "@/content/space";
+import { TECH_SIDE, techPath } from "@/content/tech-pixels";
 
 type Box = { x: number; y: number; w: number; h: number };
 type Dot = { x: number; y: number; z: number; s: number };
@@ -7,6 +8,8 @@ const LENS = 4;
 const FOLLOW = 0.8;
 const LIFT = 1100;
 const STAGGER = 40;
+/** The proportions of a tag, in ems of its text. Keep in step with Tags.tsx. */
+const TAG = { text: 13.65, tall: 2.46, pad: 0.77, gap: 0.62, icon: 1.27, round: 5 };
 const LIFTED = LIFT + STAGGER * words.length;
 
 const glide = (t: number) => 1 - Math.pow(1 - t, 4);
@@ -14,7 +17,7 @@ const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 
 /**
- * Draws the tools as words in 3D on a plain canvas. They start as a line of text, then lift into their places.
+ * Draws the tools as tags in 3D on a plain canvas. They start in rows, then lift into their places.
  * It only redraws while something moves, and stops when off screen.
  */
 export function createScene(canvas: HTMLCanvasElement, onPick: (group: number) => void) {
@@ -23,9 +26,8 @@ export function createScene(canvas: HTMLCanvasElement, onPick: (group: number) =
   let width = 0;
   let height = 0;
   let family = "sans-serif";
-  /** Unlit words: 300 on the dark page, 400 on white. */
-  let thin = 300;
-  let color = { ink: "", muted: "", accent: "", page: "" };
+  const icons = words.map((w) => new Path2D(techPath(w.name)));
+  let color = { ink: "", muted: "", accent: "", raised: "" };
   let flat: { x: number; y: number }[] = [];
   let boxes: Box[] = [];
   /** How far each label has stepped aside, up or down, to stay readable. */
@@ -51,25 +53,31 @@ export function createScene(canvas: HTMLCanvasElement, onPick: (group: number) =
   function readStyle() {
     const css = getComputedStyle(canvas);
     const get = (name: string) => css.getPropertyValue(name).trim();
-    color = { ink: get("--ink"), muted: get("--muted"), accent: get("--accent"), page: get("--page") };
+    color = { ink: get("--ink"), muted: get("--muted"), accent: get("--accent"), raised: get("--raised") };
     family = css.fontFamily;
-    thin = Number(get("--font-weight-light")) || 300;
   }
 
   const mine = (i: number) => groups[words[i].group] === hub;
-  const size = () => (width < 420 ? 13 : 16);
-  const font = (px: number, weight = thin) => `${weight} ${px.toFixed(1)}px ${family}`;
+  const size = () => (width < 420 ? 12 : TAG.text);
 
-  /** Where each word sits while the tools are still a paragraph. */
+  /** On a small screen, tools outside the picked area shrink to their picture, so tags don't pile up. */
+  const named = (i: number, up: number) => (width < 420 && !mine(i) ? 1 - up : 1);
+
+  const tagSize = (name: string, s: number, shown = 1) => {
+    const px = Math.max(size() * s, 11.5);
+    ctx.font = `500 ${px.toFixed(1)}px ${family}`;
+    return { px, w: (ctx.measureText(name).width + px * TAG.gap) * shown + px * (TAG.pad * 2 + TAG.icon), h: px * TAG.tall };
+  };
+
+  /** Where each tag sits while the tools are still in rows. */
   function setText() {
-    ctx.font = font(size());
-    const gap = size() * 0.9;
-    const line = size() * 2.1;
+    const gap = 8;
+    const line = size() * TAG.tall + gap;
     const room = Math.min(width - 24, 480);
     const rows: { i: number; w: number }[][] = [[]];
     let used = 0;
     words.forEach((word, i) => {
-      const w = ctx.measureText(word.name).width;
+      const { w } = tagSize(word.name, 1);
       if (used + w > room && rows[rows.length - 1].length) {
         rows.push([]);
         used = 0;
@@ -98,15 +106,12 @@ export function createScene(canvas: HTMLCanvasElement, onPick: (group: number) =
     draw();
   }
 
-  const labelSize = (name: string, s: number, bold: boolean) => {
-    const px = Math.max(size() * s, 12);
-    ctx.font = font(px, bold ? 600 : thin);
-    return { px, w: ctx.measureText(name).width + px * 1.1, h: px * 1.75 };
-  };
-
-  /** Overlapping labels push each other apart, then drift back. The dot in the middle never moves. */
+  /** Overlapping tags push each other apart, then drift back. The dot in the middle never moves. */
   function makeRoom(spots: { i: number; s: number; x: number; y: number; fade: number }[], centre: Dot, up: number) {
-    const rects = spots.map((s) => ({ ...s, ...labelSize(words[s.i].name, s.s, mine(s.i)) }));
+    const rects = spots.map((s) => {
+      const { w, h } = tagSize(words[s.i].name, s.s, named(s.i, up));
+      return { ...s, w: w + 10, h: h + 10 };
+    });
     const core = { x: centre.x, y: centre.y, w: 24, h: 20 };
     const before = [...nudge];
     for (let pass = calm.matches ? 60 : 2; pass > 0; pass--) {
@@ -197,18 +202,27 @@ export function createScene(canvas: HTMLCanvasElement, onPick: (group: number) =
     boxes = [];
     const paint = (s: (typeof spots)[number]) => {
       const lit = up === 1 && mine(s.i);
-      const { w, h } = labelSize(words[s.i].name, s.s, lit);
-      boxes[s.i] = { x: s.x - w / 2, y: s.y - h / 2, w, h };
+      const shown = named(s.i, up);
+      const { px, w, h } = tagSize(words[s.i].name, s.s, shown);
+      const side = px * TAG.icon;
+      const left = s.x - w / 2;
+      boxes[s.i] = { x: left, y: s.y - h / 2, w, h };
       ctx.globalAlpha = lit ? 1 : mix(1, 0.85, up) * s.fade;
-      // A thick outline in the page colour keeps each word clear of the lines behind it.
-      ctx.strokeStyle = color.page;
-      ctx.lineJoin = "round";
-      ctx.lineWidth = lit ? 10 : 7;
-      ctx.strokeText(words[s.i].name, s.x, s.y);
+      ctx.fillStyle = color.raised;
+      ctx.beginPath();
+      ctx.roundRect(left, s.y - h / 2, w, h, TAG.round);
+      ctx.fill();
+      ctx.save();
+      ctx.translate(left + px * TAG.pad, s.y - side / 2);
+      ctx.scale(side / TECH_SIDE, side / TECH_SIDE);
+      ctx.fillStyle = hover === s.i || lit || up < 1 ? color.accent : color.muted;
+      ctx.fill(icons[s.i]);
+      ctx.restore();
       ctx.fillStyle = hover === s.i ? color.accent : lit || up < 1 ? color.ink : color.muted;
-      ctx.fillText(words[s.i].name, s.x, s.y);
+      ctx.globalAlpha *= shown;
+      ctx.fillText(words[s.i].name, left + px * (TAG.pad + TAG.icon + TAG.gap), s.y);
     };
-    ctx.textAlign = "center";
+    ctx.textAlign = "left";
     ctx.textBaseline = "middle";
     const order = [...spots].sort((a, b) => a.z - b.z);
     order.filter((s) => !mine(s.i)).forEach(paint);

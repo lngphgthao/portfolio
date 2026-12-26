@@ -3,7 +3,8 @@ import { OutLink } from "@/components/OutLink";
 import { PageHeader, Prose } from "@/components/Page";
 import { AgentGraph } from "@/components/pages/AgentGraph";
 import { Bars, ResultsTable } from "@/components/Results";
-import { Section, Tags } from "@/components/Section";
+import { Section } from "@/components/Section";
+import { Tags } from "@/components/Tags";
 import { LiveReplay } from "@/components/sections/LiveReplay";
 import { agentProject, legalScores, projects } from "@/content/profile";
 
@@ -28,7 +29,7 @@ function Vectoriis() {
   return (
     <>
       <PageHeader code='projects.open("vectoriis")' title={p.name} lead={p.summary}>
-        <p className="mt-3 text-muted">{p.context}</p>
+        <p className="mt-3 text-muted">{p.program}</p>
         <div className="mt-5">
           <Tags items={p.tags} />
         </div>

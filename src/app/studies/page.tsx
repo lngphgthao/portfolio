@@ -4,7 +4,7 @@ import { Page, PageHeader } from "@/components/Page";
 import { AskFamily } from "@/components/pages/AskFamily";
 import { Bars } from "@/components/Results";
 import { Section } from "@/components/Section";
-import { dogScores, topMarks, years } from "@/content/studies";
+import { dogScores, subjects, topMarks, years, type SubjectCode } from "@/content/studies";
 
 export const metadata: Metadata = { title: "Studies", description: "Course projects and subjects from Thao's Computer Science degree at UIT, VNU-HCM." };
 
@@ -17,6 +17,16 @@ function Project({ title, course, children }: { title: string; course: string; c
       </div>
       {children}
     </article>
+  );
+}
+
+/** The code in its own column, so names line up and wrap beside it. */
+function Subject({ code }: { code: SubjectCode }) {
+  return (
+    <span className="flex items-baseline gap-3">
+      <span className="w-[3.25rem] shrink-0 font-mono text-[0.8125rem] text-muted">{code}</span>
+      <span lang="vi">{subjects[code]}</span>
+    </span>
   );
 }
 
@@ -76,8 +86,10 @@ export default function StudiesPage() {
         <p className="mt-0.5 text-[0.9375rem] text-muted">Specialised subjects where I scored 9 or more out of 10</p>
         <dl className="mt-3 mb-10 grid gap-x-10 sm:grid-cols-2">
           {topMarks.map((m) => (
-            <div key={m.subject} className="flex items-baseline justify-between gap-4 border-b border-rule py-2.5">
-              <dt>{m.subject}</dt>
+            <div key={m.code} className="flex items-baseline justify-between gap-4 border-b border-rule py-2.5">
+              <dt>
+                <Subject code={m.code} />
+              </dt>
               <dd className="font-semibold tabular-nums">{m.mark}</dd>
             </div>
           ))}
@@ -105,8 +117,10 @@ export default function StudiesPage() {
                     )}
                   </h5>
                   <ul className="mt-3 space-y-1.5">
-                    {s.subjects.map((name) => (
-                      <li key={name}>{name}</li>
+                    {s.subjects.map((code) => (
+                      <li key={code}>
+                        <Subject code={code} />
+                      </li>
                     ))}
                   </ul>
                 </div>
