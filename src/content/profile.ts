@@ -204,8 +204,9 @@ export const journey: JourneyItem[] = [
     time: "Dec 2025 - Mar 2026",
     title: "WeCamp - Batch 9",
     place: "NAB Innovation Center Vietnam",
-    detail: "Training program. Our Tet Planner project won Best Capstone Project.",
+    detail: "A  10-week training program (part-time). My team (Winx) won Best Capstone Project for the Tet Planner project.",
   },
+
   {
     time: "Aug 2026 - Dec 2026",
     title: "SUDO CODE 2026",
