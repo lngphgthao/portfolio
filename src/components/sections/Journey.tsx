@@ -4,7 +4,7 @@ import { ahead, journey, now } from "@/content/profile";
 /** Dates on the left, one thread down the middle that draws itself as you scroll. Oldest first; what is still to come sits below today. */
 export function Journey() {
   return (
-    <Section major id="journey" n={4} code="thao.journey()" title="Journey" lead="From my first year at UIT to graduation.">
+    <Section major id="journey" n={4} code="thao.journey()" title="Journey" lead="A lookback at my journey from my first year at UIT to graduation.">
       <ol className="relative">
         <span aria-hidden="true" className="absolute top-3 bottom-3 left-[5px] w-0.5 bg-rule sm:left-[11.3125rem]">
           <span className="thread block h-full bg-accent" />

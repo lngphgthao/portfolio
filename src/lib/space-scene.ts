@@ -1,6 +1,9 @@
 import { dust, groups, words } from "@/content/space";
 import { TECH_SIDE, techPath } from "@/content/tech-pixels";
 
+/** How strongly tags outside the picked area show. Pointing at one brings it back to full. */
+const DIM = 0.45;
+
 type Box = { x: number; y: number; w: number; h: number };
 type Dot = { x: number; y: number; z: number; s: number };
 
@@ -27,7 +30,7 @@ export function createScene(canvas: HTMLCanvasElement, onPick: (group: number) =
   let height = 0;
   let family = "sans-serif";
   const icons = words.map((w) => new Path2D(techPath(w.name)));
-  let color = { ink: "", muted: "", accent: "", raised: "" };
+  let color = { ink: "", muted: "", accent: "", raised: "", page: "" };
   let flat: { x: number; y: number }[] = [];
   let boxes: Box[] = [];
   /** How far each label has stepped aside, up or down, to stay readable. */
@@ -53,7 +56,7 @@ export function createScene(canvas: HTMLCanvasElement, onPick: (group: number) =
   function readStyle() {
     const css = getComputedStyle(canvas);
     const get = (name: string) => css.getPropertyValue(name).trim();
-    color = { ink: get("--ink"), muted: get("--muted"), accent: get("--accent"), raised: get("--raised") };
+    color = { ink: get("--ink"), muted: get("--muted"), accent: get("--accent"), raised: get("--raised"), page: get("--page") };
     family = css.fontFamily;
   }
 
@@ -207,10 +210,14 @@ export function createScene(canvas: HTMLCanvasElement, onPick: (group: number) =
       const side = px * TAG.icon;
       const left = s.x - w / 2;
       boxes[s.i] = { x: left, y: s.y - h / 2, w, h };
-      ctx.globalAlpha = lit ? 1 : mix(1, 0.85, up) * s.fade;
-      ctx.fillStyle = color.raised;
       ctx.beginPath();
       ctx.roundRect(left, s.y - h / 2, w, h, TAG.round);
+      // The page colour goes under each tag, so lines don't show through a dimmed one.
+      ctx.globalAlpha = s.fade;
+      ctx.fillStyle = color.page;
+      ctx.fill();
+      ctx.globalAlpha = lit || hover === s.i ? s.fade : mix(1, DIM, up) * s.fade;
+      ctx.fillStyle = color.raised;
       ctx.fill();
       ctx.save();
       ctx.translate(left + px * TAG.pad, s.y - side / 2);

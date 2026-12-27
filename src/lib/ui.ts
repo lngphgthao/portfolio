@@ -11,7 +11,7 @@ export const ui = {
   },
   contact: {
     cv: "Download CV",
-    intro: "I'm looking for AI/ML internships and roles. Drop a message and I'll reply within 24 hours.",
+    intro: "Drop a message and I'll reply within 24 hours.",
     name: "Name",
     email: "Email",
     message: "Message",

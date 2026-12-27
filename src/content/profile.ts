@@ -120,19 +120,10 @@ export const agentProject = {
 
 export const projects: Project[] = [
   {
-    slug: "legal-slm",
-    name: "Fine-tuning for Vietnamese law",
-    year: "2026",
-    program: "Deep Learning",
-    summary: "We compared three ways to fine-tune a 4B-parameter legal model on limited hardware. An AI judge scored 144 test answers out of 5: too close to name a winner.",
-    tags: ["PyTorch", "Hugging Face", "Unsloth", "Quantization"],
-    repo: "https://github.com/TuTTC/LoRA-vs-PiSSA-LegalSLM",
-  },
-  {
     slug: "tet-planner",
     name: "Tet Planner",
     year: "2025",
-    program: "NAB WeCamp 9",
+    program: "NAB WeCamp Batch 9",
     badge: "Best Capstone Project",
     summary: "An app for planning Lunar New Year: budget, to-dos and visit schedules in one place.",
     tags: ["React", "TypeScript", "Zustand"],
@@ -141,10 +132,19 @@ export const projects: Project[] = [
     repo: "https://github.com/nab-wecamp-tetplanner/tetplanner-fe",
   },
   {
+    slug: "legal-slm",
+    name: "Fine-tuning for Vietnamese law",
+    year: "2026",
+    program: "CS431 - Deep Learning",
+    summary: "We compared three ways to fine-tune a 4B-parameter legal model on limited hardware. An AI judge scored 144 test answers out of 5: too close to name a winner.",
+    tags: ["PyTorch", "Hugging Face", "Unsloth", "Quantization"],
+    repo: "https://github.com/TuTTC/LoRA-vs-PiSSA-LegalSLM",
+  },
+  {
     slug: "nature-explorer",
     name: "Nature Explorer",
     year: "2026",
-    program: "Computer Graphics",
+    program: "CS105 - Computer Graphics",
     summary: "A 3D browser game where a rabbit detective searches a forest for five treasures. In a team of four, I built the graphics core: camera, lighting, renderer and render loop.",
     tags: ["Three.js", "JavaScript"],
     image: { src: "/projects/nature-explorer.webp", alt: "Nature Explorer title screen with the game logo over a forest", height: 720 },
@@ -204,9 +204,14 @@ export const journey: JourneyItem[] = [
     time: "Dec 2025 - Mar 2026",
     title: "WeCamp - Batch 9",
     place: "NAB Innovation Center Vietnam",
-    detail: "A  10-week training program (part-time). My team (Winx) won Best Capstone Project for the Tet Planner project.",
+    detail: "Joined a 10-week training program (part-time). My team (Winx) won Best Capstone Project for the Tet Planner project.",
   },
-
+  {
+    time: "May 2026",
+    title: "SEMI Tech Zoomers Bootcamp 2026",
+    place: "SEMICON Southeast Asia",
+    detail: "Selected to attend a 4-day bootcamp to learn more about the semiconductor industry.",
+  },
   {
     time: "Aug 2026 - Dec 2026",
     title: "SUDO CODE 2026",

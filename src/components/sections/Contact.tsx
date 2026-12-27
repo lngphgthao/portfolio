@@ -37,10 +37,10 @@ export function Contact() {
       <div className="max-w-[46rem] space-y-8">
         <div className="flex flex-wrap gap-6">
           <Socials boxed />
-          <a href={profile.cv} target="_blank" rel="noreferrer" className="button">
+          {/* <a href={profile.cv} target="_blank" rel="noreferrer" className="button">
             <Icon name="download" />
             {c.cv}
-          </a>
+          </a> */}
         </div>
         <form onSubmit={onSubmit} className="grid gap-4 sm:grid-cols-2">
           {/* honeypot for bots */}
