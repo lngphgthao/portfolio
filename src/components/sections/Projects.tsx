@@ -12,7 +12,7 @@ import type { GithubStats } from "@/lib/github";
 /** Every project reads the same way: what it is on the left, the evidence on the right. */
 export function Projects({ stats }: { stats: GithubStats | null }) {
   return (
-    <Section major id="projects" n={2} code="thao.projects()" title="Projects" lead="Four finished pieces of work, all built in teams.">
+    <Section major id="projects" n={2} code="thao.projects()" title="Projects" lead="Projects that I built with teams, and what I learned from them.">
       <Row slug={agent.slug} name={agent.name} program={agent.program} year={agent.year} summary={agent.summary} part={agent.contribution} tags={agent.tags} repo={agent.repo} lead>
         <div className="panel p-5 sm:p-7">
           <ResultsTable rows={agent.results.rows} note={agent.results.note} caption="What memory changed in testing" />
@@ -76,13 +76,13 @@ function Row({ slug, name, program, year, badge, summary, part, tags, link, link
           <Tags items={tags} />
         </div>
         <p className="mt-6 flex flex-wrap gap-2">
-          {hasPage(slug) && (
+          {/* {hasPage(slug) && (
             <Link href={`/projects/${slug}`} className={`button ${lead ? "button-primary" : ""}`}>
               {lead ? "Watch it take a call" : "Read more"}
               <span className="sr-only"> ({name})</span>
             </Link>
           )}
-          {link && <OutLink href={link} label={linkLabel ?? "Live demo"} of={name} />}
+          {link && <OutLink href={link} label={linkLabel ?? "Live demo"} of={name} />} */}
           {repo && <OutLink href={repo} label="Source" of={name} />}
         </p>
       </div>
