@@ -136,7 +136,8 @@ function Menu({ path, section, onPick }: { path: string; section: string; onPick
   const root = "/" + path.split("/")[1];
   return (
     <ul>
-      {[home, studies, notesIndex, about].map((p) => {
+      {/* {[home, studies, notesIndex, about].map((p) => { */}
+      {[home].map((p) => {
         // Project pages belong to the portfolio.
         const inside = p.href === root || (p === home && root === "/projects");
         const outline = inside ? outlines[root] : undefined;
